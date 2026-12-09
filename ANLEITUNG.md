@@ -1,0 +1,63 @@
+# Familien-Essensplan: So kommt die App auf dein iPhone
+
+Die App ist eine Web-App. Sie liegt kostenlos bei GitHub und wird vom iPhone wie eine normale App gestartet. Deine Daten (Plan, Häkchen, Einstellungen) bleiben nur auf deinem iPhone.
+
+## Dateien
+
+| Datei | Wofür |
+|---|---|
+| `index.html` | Die ganze App inkl. Rezepte |
+| `manifest.webmanifest` | Name und Icon für den Home-Bildschirm |
+| `sw.js` | Damit die App auch offline startet |
+| `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icons |
+
+## Schritt 1: GitHub-Konto anlegen (5 Min.)
+
+1. Öffne **github.com** und tippe auf **Sign up**.
+2. E-Mail, Passwort und Benutzername eingeben (z. B. `rafael-kocht`), E-Mail bestätigen.
+3. Den kostenlosen Plan (**Free**) wählen.
+
+## Schritt 2: Ein leeres Repository erstellen (2 Min.)
+
+1. Oben rechts auf **+** und dann auf **New repository** tippen.
+2. Name: `essensplan`
+3. **Public** auswählen. Das ist nötig für kostenloses GitHub Pages. Ins Repository kommt nur der Code, keine persönlichen Daten.
+4. Haken bei **Add a README file** setzen und auf **Create repository** tippen.
+5. Schick mir hier im Chat den Link, z. B. `github.com/rafael-kocht/essensplan`.
+
+## Schritt 3: Ich lade den Code hoch
+
+Mit dem Link verbinde ich dein Repository mit dieser Sitzung und lade alle Dateien hoch. Du musst dafür nichts tun, außer den Zugriff zu bestätigen, falls GitHub fragt.
+
+Alternativ ohne mich: im Repository **Add file → Upload files** antippen, alle Dateien aus diesem Ordner hineinziehen und auf **Commit changes** tippen.
+
+## Schritt 4: GitHub Pages einschalten (1 Min.)
+
+1. Im Repository auf **Settings** und dann links auf **Pages**.
+2. Unter **Branch**: `main` und `/ (root)` auswählen und auf **Save** tippen.
+3. Nach 1–2 Minuten erscheint oben die Adresse, z. B. `https://rafael-kocht.github.io/essensplan/`.
+
+## Schritt 5: Aufs iPhone holen (1 Min.)
+
+1. Die Adresse in **Safari** öffnen. Es muss Safari sein, nicht Chrome.
+2. Unten auf **Teilen** tippen (Quadrat mit Pfeil nach oben).
+3. Nach unten scrollen und **Zum Home-Bildschirm** antippen, dann **Hinzufügen**.
+4. Fertig: Das Icon mit dem Kochtopf ist auf deinem Home-Bildschirm. Die App startet im Vollbild ohne Safari-Leiste.
+
+## Schritt 6: Benutzen
+
+1. **Familie** (unten rechts): Alter der Kinder und deinen Tagesbedarf eintragen, freitags kochen ein- oder ausschalten, Cheat-Mahlzeit wählen.
+2. **Woche**: Der Plan steht. Mit dem Pfeil-Knopf tauschst du ein Gericht. Es wird dann für den ganzen Kochblock getauscht, weil es zusammen gekocht wird.
+3. **Einkauf**: Liste für Montag bzw. Donnerstag, im Laden abhaken. „Kopieren“ für Notizen oder WhatsApp.
+4. **Prep**: Am Kochtag Schritt für Schritt abhaken.
+5. **Rezepte**: Lieblinge markieren (werden öfter geplant) oder Gerichte ausschließen.
+6. Jeden Montag: In der Woche erscheint „Neuen Plan erstellen“.
+
+## Änderungen später
+
+Sag mir einfach, was du ändern willst, z. B. neue Rezepte oder Frühstück. Ich passe den Code an und lade ihn hoch. Beim nächsten Öffnen der App (mit Internet) ist die neue Version da.
+
+## Wichtig zu wissen
+
+- Die Daten liegen nur auf dem iPhone. Wenn du die App vom Home-Bildschirm löschst, sind Plan und Häkchen weg. Die Rezepte bleiben, die sind in der App.
+- Kalorien sind Schätzwerte. Die Kinderportionen richten sich nach Richtwerten der DGE fürs Alter. Das ist eine Orientierung, kein Zählzwang.
