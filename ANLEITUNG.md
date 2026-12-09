@@ -1,4 +1,4 @@
-# Familien-Essensplan: So kommt die App auf dein iPhone
+# smaczneGO!: So kommt die App auf dein iPhone
 
 Die App ist eine Web-App. Sie liegt kostenlos bei GitHub und wird vom iPhone wie eine normale App gestartet. Deine Daten (Plan, Häkchen, Einstellungen) bleiben nur auf deinem iPhone.
 
@@ -9,6 +9,8 @@ Die App ist eine Web-App. Sie liegt kostenlos bei GitHub und wird vom iPhone wie
 | `index.html` | Die ganze App inkl. Rezepte |
 | `manifest.webmanifest` | Name und Icon für den Home-Bildschirm |
 | `sw.js` | Damit die App auch offline startet |
+| `angebote.json` | Angebote der Woche (Lidl, Aldi Süd, REWE in Köln) und neue Gerichte. Wird jede Woche neu erstellt |
+| `angebote_holen.py` | Hilfsprogramm, mit dem Claude die Prospekt-Angebote ausliest |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icons |
 
 ## Schritt 1: GitHub-Konto anlegen (5 Min.)
@@ -56,6 +58,13 @@ Alternativ ohne mich: im Repository **Add file → Upload files** antippen, alle
 ## Änderungen später
 
 Sag mir einfach, was du ändern willst, z. B. neue Rezepte oder Frühstück. Ich passe den Code an und lade ihn hoch. Beim nächsten Öffnen der App (mit Internet) ist die neue Version da.
+
+## Jede Woche: neue Angebote
+
+1. Claude liest vor jeder neuen Woche die Angebote von Lidl, Aldi Süd und REWE in Köln aus und stellt passende Gerichte zusammen.
+2. Du bekommst eine neue Datei `angebote.json`.
+3. Auf GitHub im Repository auf **Add file**, dann **Upload files** klicken, die Datei hineinziehen und auf **Commit changes** klicken. Die alte Datei wird dabei ersetzt.
+4. Nach 1–2 Minuten zeigt die App die neuen Angebote. In der App auf „nächste Woche“ blättern und den Plan erstellen.
 
 ## Wichtig zu wissen
 
