@@ -9,9 +9,10 @@ Die App ist eine Web-App. Sie liegt kostenlos bei GitHub und wird vom iPhone wie
 | `index.html` | Die ganze App inkl. Rezepte |
 | `manifest.webmanifest` | Name und Icon für den Home-Bildschirm |
 | `sw.js` | Damit die App auch offline startet |
+| `bilder.js` | Die gezeichneten Teller-Bilder zu jedem Gericht |
 | `angebote.json` | Angebote der Woche (Lidl, Aldi Süd, REWE in Köln) und neue Gerichte. Wird jede Woche neu erstellt |
 | `angebote_holen.py` | Hilfsprogramm, mit dem Claude die Prospekt-Angebote ausliest |
-| `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icons |
+| `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App-Icons (Teller-Gesicht) |
 
 ## Schritt 1: GitHub-Konto anlegen (5 Min.)
 
@@ -70,3 +71,12 @@ Sag mir einfach, was du ändern willst, z. B. neue Rezepte oder Frühstück. Ich
 
 - Die Daten liegen nur auf dem iPhone. Wenn du die App vom Home-Bildschirm löschst, sind Plan und Häkchen weg. Die Rezepte bleiben, die sind in der App.
 - Kalorien sind Schätzwerte. Die Kinderportionen richten sich nach Richtwerten der DGE fürs Alter. Das ist eine Orientierung, kein Zählzwang.
+
+## Eigene Fotos von deinen Gerichten
+
+1. Tippe auf ein Gericht, um das Rezept zu öffnen.
+2. Tippe unter dem Bild auf **Eigenes Foto machen**. Das iPhone fragt dann: Foto aufnehmen oder aus der Mediathek wählen.
+3. Dein Foto ersetzt danach überall die Zeichnung: im Wochenplan, bei den Rezepten und im Rezept selbst.
+4. Mit **Foto entfernen** kommt die Zeichnung zurück.
+
+Die Fotos bleiben nur auf deinem iPhone, in der App. Sie werden nicht hochgeladen. Wenn du die App vom Home-Bildschirm löschst, sind auch die Fotos weg.
