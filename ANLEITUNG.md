@@ -80,3 +80,9 @@ Sag mir einfach, was du ändern willst, z. B. neue Rezepte oder Frühstück. Ich
 4. Mit **Foto entfernen** kommt die Zeichnung zurück.
 
 Die Fotos bleiben nur auf deinem iPhone, in der App. Sie werden nicht hochgeladen. Wenn du die App vom Home-Bildschirm löschst, sind auch die Fotos weg.
+
+## Neu: Heute, Zeitplan und Sicherung
+
+- **Heute**: Auf der Startseite (Woche) steht oben, was es heute gibt, ob es aus dem Kühlschrank oder Gefrierfach kommt und wie du es am besten aufwärmst. Dort steht auch, wenn du abends etwas zum Auftauen in den Kühlschrank legen solltest oder morgen Kochtag ist.
+- **Zeitplan am Kochtag**: Unter Prep zeigt „Zeitplan“ alle Schritte aller Gerichte in einer sinnvollen Reihenfolge mit Uhrzeit ab Kochbeginn. „Nach Gericht“ zeigt die alte Ansicht. Häkchen gelten in beiden Ansichten.
+- **Sicherung**: Unter Familie → Daten → „Sicherung speichern“ speicherst du Pläne, Lieblinge, Häkchen und eigene Fotos als Datei, z. B. in „Dateien“ oder iCloud Drive. Mit „Sicherung laden“ holst du sie zurück, auch auf einem neuen iPhone.

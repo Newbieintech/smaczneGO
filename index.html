@@ -155,6 +155,25 @@ nav.tabs svg{width:24px;height:24px}
 nav.tabs button[aria-current=page]{color:#fff;background:var(--tc)}
 .empty{color:var(--mute);text-align:center;padding:24px}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
+/* Heute-Karte */
+.heute{border:3px solid var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--card))}
+.heute h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.heute h3 small{color:var(--mute);font-size:15px;font-weight:800}
+.hm{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:2px dashed var(--line)}
+.hm .meal{padding:0}
+.hm p{margin:3px 0 0;font-size:14px;line-height:1.35}
+.hm .st{font-weight:800;color:var(--leafk)}
+.hm .st.frz{color:var(--sky)}
+.todo{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.todo li{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+/* Zeitplan Kochtag */
+.tl .ck span b.tt{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl .ck small{color:var(--mute)}
+.tl .ck small i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.tl .ck.wait span{color:var(--mute)}
+.upl{cursor:pointer;position:relative;display:inline-flex;align-items:center}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl:focus-within{outline:3px solid var(--sky);outline-offset:2px}
 @media(max-width:600px){.slot{grid-template-columns:52px minmax(0,1fr) 44px}.slot .kc{display:none}.figs{gap:6px}.fg{padding:8px 10px}.pot{width:76px;height:64px}}
 @media(min-width:601px){.meal .k2{display:none}}
 @media(prefers-reduced-motion:no-preference){.pot .bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}}
@@ -310,7 +329,7 @@ function load(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();S.sel=S.sel||curW();save();
-let q='',resetAsk=false;
+let q='',resetAsk=false,impAsk=null,datMsg='';
 
 // Richtwerte Energie Kinder (DGE, mittlere Aktivität, Mittel aus Jungen und Mädchen, ca.)
 const kidKcal=a=>a<4?1150:a<7?1350:a<10?1600:a<13?1900:a<15?2150:2400;
@@ -332,6 +351,8 @@ const bstOf=r=>typeof r.bst==='number'?r.bst:r.ing.reduce((a,i)=>a+(FIB[i[0]]||0
 const nut=(r,f)=>`${nf(r10(r.kcal*f))}&nbsp;kcal · ${Math.round(r.p*f)}&nbsp;g&nbsp;Eiweiß · ${Math.round(bstOf(r)*f)}&nbsp;g&nbsp;Ballaststoffe`;
 const slotsOf=b=>b.days.flatMap(d=>[d+'l',d+'d']).filter(k=>!isCheat(k));
 const blockOfDay=d=>blocks().findIndex(b=>b.days.includes(d));
+/* Tage seit dem Kochen */
+const ageOf=(b,day)=>day-b.d;
 const plan=()=>S.plans[S.sel];
 
 function pick(n,used,w){
@@ -348,13 +369,13 @@ function pick(n,used,w){
   return out;
 }
 function assign(b,recs,slots){
-  const ks=slotsOf(b),n=ks.length,span=b.days.length;
+  const ks=slotsOf(b),n=ks.length,span=b.days[b.days.length-1]-b.d+1;
   const L=recs.map((r,i)=>({r,left:Math.floor(n/recs.length)+(i<n%recs.length?1:0)}));
   let extra=0;for(const x of L){if(x.r.shelf<span&&x.left>x.r.shelf){extra+=x.left-x.r.shelf;x.left=x.r.shelf}}
   for(const x of L){if(extra>0&&x.r.shelf>=span){x.left++;extra--}}
   for(const x of L){if(extra>0){x.left+=extra;extra=0}}
   for(const k of ks){
-    const day=+k[0],off=day-b.days[0];
+    const day=+k[0],off=ageOf(b,day);
     const today=ks.filter(z=>+z[0]===day&&slots[z]).map(z=>slots[z]);
     let c=L.filter(x=>x.left>0&&!today.includes(x.r.id));
     const ok=c.filter(x=>off<x.r.shelf);if(ok.length)c=ok;else if(!c.length)c=L.filter(x=>x.left>0);
@@ -365,7 +386,7 @@ function assign(b,recs,slots){
 /* Plan-Güte: zu lange im Kühlschrank (verboten, außer einfrierbar), zweimal dasselbe am Tag, identische Folgetage */
 function planScore(p){
   let s=0;
-  for(const b of blocks())for(const k of slotsOf(b)){const r=RID[p.slots[k]];if(!r)continue;const off=+k[0]-b.days[0];if(off>=r.shelf)s+=r.frz?3:100}
+  for(const b of blocks())for(const k of slotsOf(b)){const r=RID[p.slots[k]];if(!r)continue;const off=ageOf(b,+k[0]);if(off>=r.shelf)s+=r.frz?3:100}
   for(let d=0;d<7;d++){const l=p.slots[d+'l'],a=p.slots[d+'d'];if(l&&l===a)s+=10;if(d&&l&&a&&l===p.slots[(d-1)+'l']&&a===p.slots[(d-1)+'d'])s+=2}
   return s;
 }
@@ -373,7 +394,7 @@ function buildPlan(w){
   const p={slots:{}},used=new Set();
   for(const b of blocks()){
     const n=slotsOf(b).length;let recs=pick(Math.min(n,Math.max(2,Math.ceil(n/3))),used,w);
-    if(recs.some(r=>r.shelf<b.days.length))recs=recs.concat(pick(1,new Set([...used,...recs.map(r=>r.id)]),w));
+    if(recs.some(r=>r.shelf<b.days[b.days.length-1]-b.d+1))recs=recs.concat(pick(1,new Set([...used,...recs.map(r=>r.id)]),w));
     recs.forEach(r=>used.add(r.id));assign(b,recs,p.slots)}
   return p;
 }
@@ -388,7 +409,7 @@ function generate(w){
 }
 function swap(k){
   const P=plan(),old=P.slots[k],b=blocks()[blockOfDay(+k[0])];
-  const tgt=slotsOf(b).filter(z=>P.slots[z]===old||z===k),maxOff=Math.max(...tgt.map(z=>+z[0]-b.days[0]));
+  const tgt=slotsOf(b).filter(z=>P.slots[z]===old||z===k),maxOff=Math.max(...tgt.map(z=>ageOf(b,+z[0])));
   const cand=pick(10,new Set(Object.values(P.slots)),S.sel);
   const nu=cand.find(r=>r.shelf>maxOff)||cand.find(r=>r.frz)||cand[0];if(!nu)return;
   for(const z of tgt)P.slots[z]=nu.id;
@@ -481,8 +502,62 @@ function saveFoto(id,file){
 }
 function delFoto(id){setPH(id,null);fotoMsg='Dein Foto ist entfernt.';fop('readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>{openR(id,true);if(S.tab==='rezepte')rList();else render()})}
 
+/* Aufwärmen: Feld reh im Rezept, sonst Tabelle, sonst nach Beilage */
+const REH={bolo:'Soße im Topf oder in der Mikrowelle erhitzen, bis sie dampft. Nudeln kurz mit in die Soße oder 1 Min. in heißes Wasser.',mac:'Mit einem Schuss Milch im Topf oder in der Mikrowelle (2–3 Min.), zwischendurch umrühren.',nug:'Nuggets und Pommes im Ofen bei 200 °C ca. 8–10 Min. (Heißluftfritteuse 5 Min.), dann bleiben sie knusprig. Dip kalt dazu.',frik:'Frikadellen mit Soße im Topf erhitzen. Reis mit einem Schluck Wasser abgedeckt in die Mikrowelle.',cur:'Curry im Topf oder in der Mikrowelle erhitzen. Reis mit einem Schluck Wasser abgedeckt.',fisch:'Fischstäbchen im Ofen bei 200 °C ca. 8 Min. Stampf mit einem Schuss Milch in die Mikrowelle.',tsup:'Suppe im Topf aufkochen. Käsetoast frisch machen.',ksup:'Suppe im Topf erhitzen, Würstchen dazu und 5 Min. ziehen lassen.',ques:'In der Pfanne ohne Fett 2 Min. pro Seite, dann wird sie wieder knusprig.',reis:'In der Pfanne mit etwas Öl 3–4 Min. braten, oder mit einem Schluck Wasser in die Mikrowelle.',hulk:'Kurz in die Pfanne oder Mikrowelle. Schmecken auch kalt.',chili:'Im Topf oder in der Mikrowelle erhitzen. Reis mit einem Schluck Wasser abgedeckt.',lachs:'Kartoffeln im Ofen bei 200 °C ca. 10 Min. oder in der Mikrowelle. Lachs bei mittlerer Stufe sanft erwärmen oder kalt essen. Quark kalt.',erbs:'Mit einem Schuss Milch oder Wasser im Topf erhitzen.',gno:'Abgedeckt in der Mikrowelle (3 Min.) oder im Ofen bei 180 °C ca. 15 Min.',pizza:'Im Ofen bei 180 °C 5–8 Min. oder kalt. Rohkost frisch schneiden.',lasa:'Abgedeckt in der Mikrowelle (3–4 Min.) oder im Ofen bei 180 °C ca. 15 Min.',gyros:'Gyros und Reis in der Pfanne oder Mikrowelle erhitzen. Tzatziki kalt dazu.',kauf:'Abgedeckt in der Mikrowelle (3–4 Min.) oder im Ofen bei 180 °C ca. 15 Min.',schn:'Schnitzel im Ofen bei 200 °C ca. 8 Min., dann bleibt es knusprig. Püree mit einem Schuss Milch in die Mikrowelle.',riso:'Mit einem Schuss Wasser im Topf erhitzen und umrühren.',thun:'Mit einem Schuss Wasser im Topf oder in der Mikrowelle erhitzen.',burg:'Pattys und Wedges im Ofen bei 200 °C ca. 8–10 Min., Brötchen die letzten 2 Min. dazu.',hsup:'Im Topf aufkochen.',lspa:'Mit einem Schuss Milch sanft erhitzen, nicht kochen lassen.',trei:'Mit einem Schluck Wasser im Topf oder in der Mikrowelle erhitzen.',flam:'Im Ofen bei 220 °C ca. 5 Min., dann wird er wieder knusprig.',apfp:'Kurz in die Pfanne oder kalt essen. Quark kalt.'};
+const REHB={Suppe:'Im Topf aufkochen, bis sie überall heiß ist.',Reis:'Mit einem Schluck Wasser abgedeckt in die Mikrowelle (2–3 Min.) oder in den Topf.',Nudeln:'Mit einem Schuss Wasser oder Milch im Topf oder in der Mikrowelle erhitzen, zwischendurch umrühren.',Kartoffel:'Abgedeckt in der Mikrowelle (3–4 Min.) oder im Ofen bei 180 °C ca. 15 Min.',Teig:'Im Ofen bei 200 °C 5–8 Min., dann wird es wieder knusprig.',Wrap:'In der Pfanne ohne Fett 2 Min. pro Seite.',Brot:'Kurz in die Pfanne oder in den Toaster.'};
+const rehOf=r=>(typeof r.reh==='string'&&r.reh)||REH[r.id]||(r.oven?REHB.Kartoffel:REHB[r.base])||'In Topf, Pfanne oder Mikrowelle erhitzen, bis alles dampft.';
+/* Was ist an Tag d (0–6) der Woche w zu Mittag (l) oder Abend (d)? */
+function slotInfo(w,d,m){
+  const P=S.plans[w];if(!P)return null;const k=d+m;
+  if(isCheat(k))return{cheat:1};
+  const r=RID[P.slots[k]];if(!r)return null;
+  const b=blocks()[blockOfDay(d)],age=ageOf(b,d);
+  return{r,cook:age===0,frozen:age>=r.shelf,b};
+}
+const dayRef=(off)=>{const t=new Date();t.setDate(t.getDate()+off);return{w:iso(monday(t)),d:(t.getDay()+6)%7,date:t}};
+const WHEN={l:'Mittag',d:'Abend'};
+function vHeute(){
+  const T=dayRef(0),M=dayRef(1);if(!S.plans[T.w])return '';
+  const bl=blocks(),cb=bl.findIndex(b=>b.d===T.d),mb=bl.findIndex(b=>b.d===M.d);
+  let h=`<section class="panel heute" aria-label="Heute"><h3>Heute <small>${DAYS[T.d]}, ${dm(T.date)}</small></h3>`;
+  for(const m of['l','d']){
+    const x=slotInfo(T.w,T.d,m);if(!x)continue;
+    if(x.cheat){h+=`<div class="hm"><span class="pic cheat" aria-hidden="true">!</span><div><span class="when">${WHEN[m]}</span><div class="cheat">Freies Essen</div><p>Cheat-Mahlzeit: worauf ihr Lust habt.</p></div></div>`;continue}
+    const r=x.r,st=x.cook?'<span class="st">Frisch gekocht. Der Rest kommt in Boxen.</span>':x.frozen?'<span class="st frz">War eingefroren und taut seit gestern Abend im Kühlschrank auf.</span>':'<span class="st">Aus dem Kühlschrank.</span>';
+    h+=`<div class="hm">${pic(r).replace('<span class="pic','<span data-act="open" data-id="'+esc(r.id)+'" class="pic')}<div><span class="when">${WHEN[m]}</span><button class="meal" data-act="open" data-id="${esc(r.id)}">${esc(r.n)}</button><p>${st}</p>${x.cook?'':`<p><b>Aufwärmen:</b> ${esc(rehOf(r))}</p>`}</div></div>`;
+  }
+  const todo=[];
+  if(cb>=0)todo.push(`<span>Heute ist Kochtag für ${bl[cb].days.map(x=>SH[x]).join(', ')}.</span><button class="btn sm pri" data-act="goprep" data-w="${T.w}" data-i="${cb}">Zum Meal-Prep</button>`);
+  for(const m of['l','d']){const x=slotInfo(M.w,M.d,m);if(x&&x.r&&x.frozen&&!x.cook)todo.push(`<span>Heute Abend: ${esc(x.r.n)} für morgen ${WHEN[m]} aus dem Gefrierfach in den Kühlschrank legen.</span>`)}
+  if(mb>=0&&S.plans[M.w])todo.push(`<span>Morgen ist Kochtag. Alles eingekauft?</span><button class="btn sm" data-act="goshop" data-w="${M.w}" data-days="${bl[mb].days.join('')}">Zur Einkaufsliste</button>`);
+  if(todo.length)h+=`<ul class="todo">${todo.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  return h+`<p class="hint">Immer so lange aufwärmen, bis alles dampft, und Reste nur einmal aufwärmen.</p></section>`;
+}
+
+/* Zeitplan für den Kochtag: Schritte aller Gerichte verzahnt. Passive Schritte (köcheln, backen) laufen allein weiter. */
+function stepTime(s){
+  const m=[...s.matchAll(/(\d+)(?:\s*(?:–|-|bis)\s*(\d+))?\s*Min/g)];let d=m.reduce((a,x)=>a+ +(x[2]||x[1]),0);
+  const info=/innerhalb von|erst beim Essen|erst am Esstag|auch kalt|^Zum Aufwärmen|^Beim Aufwärmen/i.test(s);
+  if(!d){if(info)return{h:1,w:0};if(/(Reis|Kartoffeln?)\b.*\bkochen|kochen.*(Reis|Kartoffel)/i.test(s))d=20;else if(/Nudeln|Spaghetti|Penne|Makkaroni|Fusilli/.test(s)&&/kochen/.test(s))d=12;else return{h:4,w:0}}
+  const pas=/köcheln|backen|im Ofen|in den Ofen|garen|\bkochen|weich|ziehen lassen|ruhen|abkühlen|quellen|schmoren/i.test(s)&&!/anbraten|braten|andünsten|rühren bis/i.test(s);
+  return pas?{h:Math.min(3,d),w:d-Math.min(3,d)}:{h:d,w:0};
+}
+function timeline(ids){
+  const L=ids.map(id=>{const r=RID[id],ts=r.st.map(stepTime);return{id,r,ts,i:0,ready:0}});
+  const rest=x=>x.ts.slice(x.i).reduce((a,t)=>a+t.h+t.w,0),out=[];let T=0,end=0;
+  for(;;){
+    const open=L.filter(x=>x.i<x.ts.length);if(!open.length)break;
+    let rd=open.filter(x=>x.ready<=T);if(!rd.length){T=Math.min(...open.map(x=>x.ready));continue}
+    rd.sort((a,b)=>rest(b)-rest(a));const x=rd[0],t=x.ts[x.i];
+    out.push({id:x.id,i:x.i,s:x.r.st[x.i],at:T,w:t.w});
+    T+=t.h;x.ready=T+t.w;end=Math.max(end,x.ready);x.i++;
+  }
+  return{steps:out,total:Math.max(end,T)};
+}
+const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+
 function vWoche(){
-  let h=weekNav()+offPanel();
+  let h=weekNav()+(S.sel===curW()?vHeute():'')+offPanel();
   const P=plan();
   if(!P)return h+`<div class="panel"><h3>Noch kein Plan für diese Woche</h3><p class="meta">Der Plan bevorzugt Gerichte, deren Zutaten gerade im Angebot sind.</p><button class="btn pri" data-act="gen">Wochenplan erstellen</button></div>`;
   const mon=fromIso(S.sel),todayIdx=S.sel===curW()?(new Date().getDay()+6)%7:-1,om=offerMap(S.sel);
@@ -514,18 +589,25 @@ function vPrep(){
   const bl=blocks();if(S.pb>=bl.length)S.pb=0;
   const b=bl[S.pb],m=mealsIn(b),ids=Object.keys(m).sort((a,c)=>RID[c].t-RID[a].t),F=famF(),W=S.sel,mon=fromIso(W);
   if(!ids.length)return weekNav()+blockChips()+'<p class="empty">Für diesen Kochtag ist nichts geplant.</p>';
-  const n=Object.values(m).reduce((a,c)=>a+c,0),est=RID[ids[0]].t+15*(ids.length-1);
-  const ov=ids.some(i=>RID[i].oven),longest=b.days.length>3;
-  let h=weekNav()+`<div class="sec"><h2>Meal-Prep</h2></div>${blockChips()}<div class="panel"><h3>${DAYS[b.d]}, ${dm(addD(mon,b.d))}</h3><p class="meta">Für ${b.days.map(x=>DAYS[x]).join(', ')} · ${n} Mahlzeiten · ${ids.length} Gerichte · ca. ${est} Min., weil vieles parallel läuft</p>`;
+  const n=Object.values(m).reduce((a,c)=>a+c,0),TL=timeline(ids),est=Math.ceil((TL.total+10)/5)*5;
+  const ov=ids.some(i=>RID[i].oven),pv=S.pv==='ger'?'ger':'zeit';
+  const fz=slotsOf(b).map(k=>({k,x:slotInfo(W,+k[0],k[1])})).filter(o=>o.x&&o.x.r&&o.x.frozen);
+  let h=weekNav()+`<div class="sec"><h2>Meal-Prep</h2></div>${blockChips()}<div class="panel"><h3>${DAYS[b.d]}, ${dm(addD(mon,b.d))}</h3><p class="meta">Für ${b.days.map(x=>DAYS[x]).join(', ')} · ${n} Mahlzeiten · ${ids.length} Gerichte · ca. ${est} Min. inklusive Abfüllen, weil vieles parallel läuft</p>`;
   const k0='p|'+W+'|'+S.pb+'|';
   h+=ckRow(k0+'box',`${n} Boxen bereitstellen (oder ${ids.length} große Behälter)`);
   if(ov)h+=ckRow(k0+'ofen','Ofen vorheizen und die Ofengerichte zuerst starten');
   h+=ckRow(k0+'wasser','Wasser für Nudeln oder Reis aufsetzen, während du schnippelst')+'</div>';
-  for(const id of ids){
+  h+=`<div class="chips" role="group" aria-label="Ansicht" style="margin-bottom:12px"><button class="chip" data-act="pv" data-v="zeit" aria-pressed="${pv==='zeit'}">Zeitplan</button><button class="chip" data-act="pv" data-v="ger" aria-pressed="${pv==='ger'}">Nach Gericht</button></div>`;
+  if(pv==='zeit'){
+    const col=id=>DC[(ids.indexOf(id)*2+1)%7];
+    h+=`<div class="panel tl"><h3>Zeitplan</h3><p class="meta">Die Uhrzeit zählt ab Kochbeginn. Was köchelt oder im Ofen ist, läuft allein weiter, währenddessen machst du das nächste Gericht.</p>${TL.steps.map(o=>{const r=RID[o.id];return `<div style="--c:${col(o.id)}">${ckRow(k0+o.id+'|'+o.i,`<b class="tt">${hm(o.at)}</b> ${esc(o.s)}`,'',`<i></i>${esc(r.n)}${o.w?` · läuft danach ca. ${o.w} Min. allein`:''}`)}</div>`}).join('')}<p class="hint">Fertig nach ca. ${hm(TL.total)} Std. Die Zeiten sind Schätzungen aus den Rezepten.</p></div>`;
+    h+=`<div class="panel"><h3>Zutaten und Gemüse-Tricks</h3>${ids.map(id=>{const r=RID[id];return `<details><summary><span><b>${esc(r.n)}</b><br><span class="meta">für ${m[id]} Mahlzeiten</span></span></summary><div class="hide"><b>Versteckt:</b> ${esc(r.hide)}</div><table class="ingt">${r.ing.map(i=>`<tr><td>${esc(i[0])}</td><td>${fmtQ(i[1]*F*m[id],i[2])}</td></tr>`).join('')}</table></details>`}).join('')}</div>`;
+  }
+  else for(const id of ids){
     const r=RID[id];
     h+=`<div class="panel"><h3>${esc(r.n)}</h3><p class="meta">${m[id]} Mahlzeiten · ${r.t} Min.${r.oven?' · Ofen':''}${r.frz?' · einfrierbar':''}</p><div class="hide"><b>Versteckt:</b> ${esc(r.hide)}</div><details><summary>Zutaten für ${m[id]} Mahlzeiten</summary><table class="ingt">${r.ing.map(i=>`<tr><td>${esc(i[0])}</td><td>${fmtQ(i[1]*F*m[id],i[2])}</td></tr>`).join('')}</table></details><h4 style="margin:12px 0 2px">So geht's</h4>${r.st.map((s,i)=>ckRow(k0+id+'|'+i,esc(s))).join('')}</div>`;
   }
-  h+=`<div class="panel"><h3>Zum Schluss</h3>${ckRow(k0+'kalt','Alles abkühlen lassen, höchstens 2 Stunden offen stehen lassen, dann ab in den Kühlschrank')}${ckRow(k0+'tag','Boxen mit Wochentag beschriften')}${longest&&ids.some(i=>RID[i].frz)?ckRow(k0+'frz',`Portionen für ${DAYS[b.days[b.days.length-1]]} einfrieren und am Vorabend in den Kühlschrank legen`):''}</div>`;
+  h+=`<div class="panel"><h3>Zum Schluss</h3>${ckRow(k0+'kalt','Alles abkühlen lassen, höchstens 2 Stunden offen stehen lassen, dann ab in den Kühlschrank')}${ckRow(k0+'tag','Boxen mit Wochentag und Mittag oder Abend beschriften')}${fz.length?ckRow(k0+'frz','Diese Portionen einfrieren: '+fz.map(o=>esc(o.x.r.n)+' für '+SH[+o.k[0]]+' '+WHEN[o.k[1]]).join(', '),'','Am Vorabend in den Kühlschrank legen. Die App erinnert dich auf der Startseite.'):''}</div>`;
   return h;
 }
 
@@ -575,7 +657,37 @@ function vSet(){
   </div><div class="panel"><h3>Meine Supermärkte</h3><p class="meta">Angebote aus diesen Märkten (Köln) werden angezeigt und beim Planen bevorzugt.</p>${MARKETS.map(m=>`<label class="tog"><input type="checkbox" data-mk="${esc(m)}"${st.markets.includes(m)?' checked':''}> <span class="${mkClass(m)}">${esc(m)}</span></label>`).join('')}</div>
   <div class="panel"><h3>Kochtage</h3><p class="meta">Montag kochst du für Mo bis Mi, Donnerstag für den Rest der Woche.</p><label class="tog"><input type="checkbox" id="fri"${st.fri?' checked':''}> Zusätzlich freitags kochen (für Sa und So)</label>
   <div class="field"><label for="cd">Cheat-Mahlzeit</label><div class="row"><select class="inp" id="cd" style="max-width:12em"><option value="-1">keine</option>${DAYS.map((d,i)=>`<option value="${i}"${st.cheatDay===i?' selected':''}>${d}</option>`).join('')}</select><select class="inp" id="cm" style="max-width:10em"><option value="l"${st.cheatMeal==='l'?' selected':''}>Mittag</option><option value="d"${st.cheatMeal==='d'?' selected':''}>Abend</option></select></div><p class="hint">Änderungen an Kochtagen oder Cheat-Mahlzeit erstellen den Plan der gewählten Woche neu.</p></div></div>
-  <div class="panel"><h3>Daten</h3><p class="meta">Alles bleibt nur auf diesem Gerät gespeichert.</p><p class="hint">Rezeptfotos: Pexels (pexels.com), frei nutzbar. Deine eigenen Fotos ersetzen sie.</p>${resetAsk?'<div class="row"><b>Wirklich alles löschen?</b><button class="btn pri sm" data-act="resetyes">Ja, löschen</button><button class="btn sm" data-act="resetno">Abbrechen</button></div>':'<button class="btn" data-act="reset">Alles zurücksetzen</button>'}</div>`;
+  <div class="panel"><h3>Daten</h3><p class="meta">Alles bleibt nur auf diesem Gerät gespeichert. Mit einer Sicherung nimmst du Pläne, Lieblinge, Häkchen und eigene Fotos auf ein neues Handy mit, oder holst sie zurück, falls etwas verloren geht.</p><div class="row"><button class="btn pri" data-act="bk">Sicherung speichern</button><label class="btn upl">Sicherung laden<input type="file" accept="application/json,.json" data-imp="1"></label></div><p class="hint">${S.lastBk?'Letzte Sicherung: '+esc(dm(new Date(S.lastBk))):'Noch keine Sicherung gemacht.'} Am iPhone speicherst du die Datei am besten in „Dateien“ oder iCloud Drive.</p>${impAsk?`<div class="row" style="margin-top:8px"><b>Sicherung vom ${esc(dm(new Date(impAsk.datum)))} laden? Das ersetzt deine jetzigen Daten.</b><button class="btn pri sm" data-act="impyes">Ja, laden</button><button class="btn sm" data-act="impno">Abbrechen</button></div>`:''}${datMsg?`<p class="hint" role="status">${esc(datMsg)}</p>`:''}<hr style="border:0;border-top:2px solid var(--line);margin:14px 0"><p class="hint">Rezeptfotos: Pexels (pexels.com), frei nutzbar. Deine eigenen Fotos ersetzen sie.</p>${resetAsk?'<div class="row"><b>Wirklich alles löschen?</b><button class="btn pri sm" data-act="resetyes">Ja, löschen</button><button class="btn sm" data-act="resetno">Abbrechen</button></div>':'<button class="btn" data-act="reset">Alles zurücksetzen</button>'}</div>`;
+}
+
+/* Sicherung: Zustand plus eigene Fotos als JSON-Datei */
+function allFotos(){return fdb().then(db=>new Promise(ok=>{const o={},tx=db.transaction('f','readonly'),c=tx.objectStore('f').openCursor();c.onsuccess=()=>{const k=c.result;if(k){if(k.value instanceof Blob)o[String(k.key)]=k.value;k.continue()}};tx.oncomplete=()=>{db.close();ok(o)};tx.onerror=()=>{db.close();ok(o)}})).catch(()=>({}))}
+const b2u=b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)});
+function exportData(){
+  datMsg='Sicherung wird vorbereitet …';render();
+  allFotos().then(async fo=>{
+    const fotos={};for(const id in fo){const u=await b2u(fo[id]);if(u)fotos[id]=u}
+    const now=new Date(),st=Object.assign({},S,{lastBk:now.toISOString()});
+    const txt=JSON.stringify({app:'smaczneGO',typ:'sicherung',v:1,datum:now.toISOString(),state:st,fotos});
+    const name='smaczneGO-sicherung-'+iso(now)+'.json',blob=new Blob([txt],{type:'application/json'});
+    const ok=()=>{S.lastBk=now.toISOString();save();datMsg=`Sicherung gespeichert (${Object.keys(fotos).length} eigene Fotos).`;render()};
+    const dl=()=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok()};
+    let file=null;try{file=new File([blob],name,{type:'application/json'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:'smaczneGO Sicherung'}).then(ok,e=>{if(e&&e.name==='AbortError'){datMsg='Sicherung abgebrochen.';render()}else dl()});
+    else dl();
+  });
+}
+function readBackup(file){
+  const f=new FileReader();
+  f.onload=()=>{try{const d=JSON.parse(f.result);if(!d||d.app!=='smaczneGO'||!d.state||d.state.v!==2||typeof d.state.set!=='object')throw 0;impAsk=d;datMsg=''}catch(e){impAsk=null;datMsg='Das ist keine smaczneGO-Sicherung.'}render()};
+  f.onerror=()=>{datMsg='Die Datei konnte nicht gelesen werden.';render()};f.readAsText(file);
+}
+async function importData(){
+  const d=impAsk;impAsk=null;if(!d)return;
+  const def=defaults(),st=d.state;st.set=Object.assign(def.set,st.set);S=Object.assign(def,st);S.tab='einst';save();
+  let n=0;const fo=d.fotos&&typeof d.fotos==='object'?d.fotos:{};
+  for(const id in fo){if(typeof fo[id]!=='string'||!fo[id].startsWith('data:image/'))continue;try{const b=await (await fetch(fo[id])).blob();await fop('readwrite',x=>x.put(b,id));setPH(id,b);n++}catch(e){}}
+  datMsg=`Sicherung geladen: ${Object.keys(S.plans).length} Wochenpläne, ${n} eigene Fotos.`;render();
 }
 
 function render(){
@@ -590,7 +702,7 @@ document.addEventListener('click',e=>{
   if(!t){if(e.target.id==='sheet')closeR();return}
   const a=t.dataset.act,id=t.dataset.id;
   if(a==='offd')return;
-  if(a==='tab'){S.tab=t.dataset.t;resetAsk=false;save();render();scrollTo(0,0)}
+  if(a==='tab'){S.tab=t.dataset.t;resetAsk=false;impAsk=null;datMsg='';save();render();scrollTo(0,0)}
   else if(a==='wk'){S.sel=shiftW(S.sel,+t.dataset.d);S.pb=0;save();render()}
   else if(a==='gen'){generate(S.sel);render()}
   else if(a==='swap')swap(t.dataset.k);
@@ -599,6 +711,12 @@ document.addEventListener('click',e=>{
   else if(a==='fdel')delFoto(id);
   else if(a==='fav'||a==='no'){const L=S[a];const i=L.indexOf(id);i<0?L.push(id):L.splice(i,1);save();openR(id);if(S.tab==='rezepte')rList()}
   else if(a==='pb'){S.pb=+t.dataset.i;save();render()}
+  else if(a==='pv'){S.pv=t.dataset.v;save();render()}
+  else if(a==='goprep'){S.sel=t.dataset.w;S.pb=+t.dataset.i;S.tab='prep';save();render();scrollTo(0,0)}
+  else if(a==='goshop'){S.sel=t.dataset.w;S.tab='einkauf';save();setShopDays(t.dataset.days.split('').map(Number));scrollTo(0,0)}
+  else if(a==='bk')exportData();
+  else if(a==='impyes')importData();
+  else if(a==='impno'){impAsk=null;render()}
   else if(a==='filt'){S.filt=t.dataset.f;save();render()}
   else if(a==='sday'){const d=+t.dataset.d,L=shopDays(),i=L.indexOf(d);i<0?L.push(d):L.splice(i,1);setShopDays(L)}
   else if(a==='spre'){setShopDays(t.dataset.days.split('').map(Number))}
@@ -618,6 +736,7 @@ document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.act
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.foto){const f=t.files&&t.files[0];if(f)saveFoto(t.dataset.foto,f);return}
+  if(t.dataset.imp){const f=t.files&&t.files[0];if(f)readBackup(f);t.value='';return}
   if(t.dataset.ck){S.checks[t.dataset.ck]=t.checked;if(!t.checked)delete S.checks[t.dataset.ck];t.closest('.ck').classList.toggle('done',t.checked);save();if(S.tab==='einkauf')render();return}
   if(t.id==='kcal'){S.set.kcal=Math.min(3500,Math.max(1400,+t.value||2000))}
   else if(t.dataset.kid){S.set.kids[+t.dataset.kid]=Math.min(17,Math.max(1,Math.round(+t.value)||1))}
