@@ -338,7 +338,10 @@ function pick(n,used,w){
   const om=offerMap(w);
   let pool=R.filter(r=>!S.no.includes(r.id)&&!used.has(r.id));
   if(pool.length<n)pool=R.filter(r=>!used.has(r.id));
-  pool=pool.map(r=>({r,w:Math.random()*(S.fav.includes(r.id)?2:1)*(1+0.8*offIng(r,om).length)*(r.neu===w?2.5:1)})).sort((a,b)=>b.w-a.w).map(x=>x.r);
+  /* gewichtete Zufallsauswahl: Angebote, Lieblinge und Neues kommen öfter, aber jedes Gericht hat eine Chance; letzte Woche Gegessenes seltener */
+  const prev=S.plans[shiftW(w,-1)],last=new Set(prev?Object.values(prev.slots):[]);
+  const wt=r=>(S.fav.includes(r.id)?2:1)*(1+0.5*Math.min(3,offIng(r,om).length))*(r.neu===w?2:1)*(last.has(r.id)?.3:1);
+  pool=pool.map(r=>({r,k:Math.pow(Math.random(),1/wt(r))})).sort((a,b)=>b.k-a.k).map(x=>x.r);
   const out=[],bases=new Set();
   for(const r of pool){if(out.length<n&&!bases.has(r.base)){out.push(r);bases.add(r.base)}}
   for(const r of pool){if(out.length<n&&!out.includes(r))out.push(r)}
@@ -355,16 +358,29 @@ function assign(b,recs,slots){
     const today=ks.filter(z=>+z[0]===day&&slots[z]).map(z=>slots[z]);
     let c=L.filter(x=>x.left>0&&!today.includes(x.r.id));
     const ok=c.filter(x=>off<x.r.shelf);if(ok.length)c=ok;else if(!c.length)c=L.filter(x=>x.left>0);
-    const urg=x=>x.r.shelf<span?0:1;c.sort((a,b)=>urg(a)-urg(b)||b.left-a.left||a.r.shelf-b.r.shelf);
+    const urg=x=>x.r.shelf<span?0:1,yest=x=>slots[(day-1)+k[1]]===x.r.id?1:0;c.sort((a,b)=>urg(a)-urg(b)||yest(a)-yest(b)||b.left-a.left||a.r.shelf-b.r.shelf);
     c[0].left--;slots[k]=c[0].r.id;
   }
 }
-function generate(w){
+/* Plan-Güte: zu lange im Kühlschrank (verboten, außer einfrierbar), zweimal dasselbe am Tag, identische Folgetage */
+function planScore(p){
+  let s=0;
+  for(const b of blocks())for(const k of slotsOf(b)){const r=RID[p.slots[k]];if(!r)continue;const off=+k[0]-b.days[0];if(off>=r.shelf)s+=r.frz?3:100}
+  for(let d=0;d<7;d++){const l=p.slots[d+'l'],a=p.slots[d+'d'];if(l&&l===a)s+=10;if(d&&l&&a&&l===p.slots[(d-1)+'l']&&a===p.slots[(d-1)+'d'])s+=2}
+  return s;
+}
+function buildPlan(w){
   const p={slots:{}},used=new Set();
   for(const b of blocks()){
     const n=slotsOf(b).length;let recs=pick(Math.min(n,Math.max(2,Math.ceil(n/3))),used,w);
     if(recs.some(r=>r.shelf<b.days.length))recs=recs.concat(pick(1,new Set([...used,...recs.map(r=>r.id)]),w));
     recs.forEach(r=>used.add(r.id));assign(b,recs,p.slots)}
+  return p;
+}
+function generate(w){
+  let best=null;
+  for(let t=0;t<60;t++){const p=buildPlan(w),sc=planScore(p);if(!best||sc<best.sc)best={p,sc};if(sc===0)break}
+  const p=best.p;
   S.plans[w]=p;
   const keep=new Set([...Array(12)].map((_,i)=>shiftW(curW(),i-6)));
   for(const k in S.plans)if(!keep.has(k))delete S.plans[k];
@@ -372,8 +388,10 @@ function generate(w){
 }
 function swap(k){
   const P=plan(),old=P.slots[k],b=blocks()[blockOfDay(+k[0])];
-  const nu=pick(1,new Set(Object.values(P.slots)),S.sel)[0];if(!nu)return;
-  for(const z of slotsOf(b))if(P.slots[z]===old||(z===k))P.slots[z]=nu.id;
+  const tgt=slotsOf(b).filter(z=>P.slots[z]===old||z===k),maxOff=Math.max(...tgt.map(z=>+z[0]-b.days[0]));
+  const cand=pick(10,new Set(Object.values(P.slots)),S.sel);
+  const nu=cand.find(r=>r.shelf>maxOff)||cand.find(r=>r.frz)||cand[0];if(!nu)return;
+  for(const z of tgt)P.slots[z]=nu.id;
   save();render();
 }
 function mealsIn(b){const m={};for(const k of slotsOf(b)){const id=plan().slots[k];if(id&&RID[id])m[id]=(m[id]||0)+1}return m}
@@ -505,7 +523,7 @@ function vPrep(){
   h+=ckRow(k0+'wasser','Wasser für Nudeln oder Reis aufsetzen, während du schnippelst')+'</div>';
   for(const id of ids){
     const r=RID[id];
-    h+=`<div class="panel"><h3>${esc(r.n)}</h3><p class="meta">${m[id]} Mahlzeiten · ${r.t} Min.${r.oven?' · Ofen':''}${r.frz?' · einfrierbar':''}</p><div class="hide"><b>Versteckt:</b> ${esc(r.hide)}</div><details><summary>Zutaten für ${m[id]} Mahlzeiten</summary><table class="ingt">${r.ing.map(i=>`<tr><td>${esc(i[0])}</td><td>${fmtQ(i[1]*F*m[id],i[2])}</td></tr>`).join('')}</table></details>${r.st.map((s,i)=>ckRow(k0+id+'|'+i,esc(s))).join('')}</div>`;
+    h+=`<div class="panel"><h3>${esc(r.n)}</h3><p class="meta">${m[id]} Mahlzeiten · ${r.t} Min.${r.oven?' · Ofen':''}${r.frz?' · einfrierbar':''}</p><div class="hide"><b>Versteckt:</b> ${esc(r.hide)}</div><details><summary>Zutaten für ${m[id]} Mahlzeiten</summary><table class="ingt">${r.ing.map(i=>`<tr><td>${esc(i[0])}</td><td>${fmtQ(i[1]*F*m[id],i[2])}</td></tr>`).join('')}</table></details><h4 style="margin:12px 0 2px">So geht's</h4>${r.st.map((s,i)=>ckRow(k0+id+'|'+i,esc(s))).join('')}</div>`;
   }
   h+=`<div class="panel"><h3>Zum Schluss</h3>${ckRow(k0+'kalt','Alles abkühlen lassen, höchstens 2 Stunden offen stehen lassen, dann ab in den Kühlschrank')}${ckRow(k0+'tag','Boxen mit Wochentag beschriften')}${longest&&ids.some(i=>RID[i].frz)?ckRow(k0+'frz',`Portionen für ${DAYS[b.days[b.days.length-1]]} einfrieren und am Vorabend in den Kühlschrank legen`):''}</div>`;
   return h;

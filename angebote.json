@@ -1,50 +1,617 @@
 {
- "stand": "2026-12-09",
+ "stand": "2026-12-12",
  "region": "Köln",
- "hinweis": "Preise aus den Prospekt-Daten (kaufDA, Standort Köln) und von aldi-sued.de. Ohne Gewähr, im Laden können Preise abweichen.",
+ "hinweis": "Preise aus den Prospekt-Daten (kaufDA, Standort Köln) und von aldi-sued.de. REWE-Angebote für 14. bis 19.12. waren am 12.12. noch nicht online. Ohne Gewähr, im Laden können Preise abweichen.",
  "angebote": [
-  {"m":"Lidl","p":"Frisches Hackfleisch, gemischt","i":"1,2 kg","preis":"6,99 €","von":"2026-12-07","bis":"2026-12-12","z":["Gemischtes Hack","Rinderhack"]},
-  {"m":"REWE","p":"Hackfleisch gemischt","i":"250 g","preis":"2,49 €","von":"2026-12-07","bis":"2026-12-12","z":["Gemischtes Hack","Rinderhack"]},
-  {"m":"Lidl","p":"Frisches Hähnchengulasch aus dem Brustfilet","i":"400 g","preis":"3,99 €","von":"2026-12-07","bis":"2026-12-12","z":["Hähnchenbrust"]},
-  {"m":"Lidl","p":"Frische Hähnchen-Minutenschnitzel","i":"1 kg","preis":"8,99 €","von":"2026-12-07","bis":"2026-12-12","z":["Hähnchenbrust"]},
-  {"m":"Lidl","p":"Schweine-Schnitzel","i":"600 g","preis":"3,99 €","von":"2026-12-07","bis":"2026-12-12","z":["Schweineschnitzel"]},
-  {"m":"Lidl","p":"Bio Möhren","i":"Beutel","preis":"1,11 €","von":"2026-12-07","bis":"2026-12-12","z":["Karotte"]},
-  {"m":"Lidl","p":"Brokkoli","i":"500 g","preis":"1,11 €","von":"2026-12-07","bis":"2026-12-12","z":["Brokkoli"]},
-  {"m":"REWE","p":"Rote Spitzpaprika","i":"500 g","preis":"1,69 €","von":"2026-12-07","bis":"2026-12-12","z":["Rote Paprika"]},
-  {"m":"REWE","p":"Speisekartoffeln","i":"Netz","preis":"1,79 €","von":"2026-12-07","bis":"2026-12-12","z":["Kartoffeln festkochend","Kartoffeln mehligkochend"]},
-  {"m":"REWE","p":"Würz-Spinat, tiefgefroren","i":"500 g","preis":"1,79 €","von":"2026-12-07","bis":"2026-12-12","z":["Blattspinat (TK)"]},
-  {"m":"REWE","p":"Lachsfilet mit Haut","i":"250 g","preis":"5,19 €","von":"2026-12-07","bis":"2026-12-12","z":["Lachsfilet"]},
-  {"m":"REWE","p":"Seelachs-Rückenfilet","i":"je 100 g","preis":"2,39 €","von":"2026-12-07","bis":"2026-12-12","z":["Seelachsfilet"]},
-  {"m":"REWE","p":"Frische Milch 3,8 %","i":"1 l","preis":"0,99 €","von":"2026-12-07","bis":"2026-12-12","z":["Milch"]},
-  {"m":"Lidl","p":"Joghurt mild 3,5 %","i":"500 g","preis":"0,89 €","von":"2026-12-07","bis":"2026-12-31","z":["Naturjoghurt"]},
-  {"m":"Lidl","p":"Gouda gerieben","i":"250 g","preis":"1,79 €","von":"2026-12-07","bis":"2026-12-31","z":["Gouda gerieben"]},
-  {"m":"Lidl","p":"Gouda jung in Scheiben","i":"400 g","preis":"2,45 €","von":"2026-12-07","bis":"2026-12-31","z":["Gouda in Scheiben"]},
-  {"m":"Lidl","p":"Cheddar","i":"175/200 g","preis":"2,19 €","von":"2026-12-07","bis":"2026-12-31","z":["Cheddar gerieben"]},
-  {"m":"Lidl","p":"Delikatess Kochschinken (Geflügelbrust)","i":"Packung","preis":"2,65 €","von":"2026-12-07","bis":"2026-12-31","z":["Kochschinken"]},
-  {"m":"Lidl","p":"Norwegische Lachs-Filetportionen ohne Haut","i":"250 g","preis":"4,99 €","von":"2026-12-07","bis":"2026-12-31","z":["Lachsfilet"]},
-  {"m":"Lidl","p":"Haltbare fettarme Milch 1,5 %","i":"1 l","preis":"0,85 €","von":"2026-12-07","bis":"2026-12-31","z":["Milch"]},
-  {"m":"Lidl","p":"Lasagne-Platten","i":"500 g","preis":"0,99 €","von":"2026-12-07","bis":"2026-12-31","z":["Lasagneplatten"]},
-  {"m":"Lidl","p":"Frische Hähnchen-Brustfilets","i":"2 kg","preis":"16,49 €","von":"2026-12-14","bis":"2026-12-19","z":["Hähnchenbrust"]},
-  {"m":"Lidl","p":"Frisches Rinder-Hackfleisch","i":"1 kg","preis":"9,49 €","von":"2026-12-14","bis":"2026-12-19","z":["Rinderhack"]},
-  {"m":"Lidl","p":"Deutsches Suppengrün","i":"800 g","preis":"1,99 €","von":"2026-12-14","bis":"2026-12-19","z":["Suppengrün","Knollensellerie","Lauch"]},
-  {"m":"Lidl","p":"Mozzarella","i":"125 g","preis":"0,75 €","von":"2026-12-14","bis":"2026-12-19","z":["Mozzarella light"]},
-  {"m":"Lidl","p":"Haltbare Milch 1,5/3,5 %","i":"1 l","preis":"0,79 €","von":"2026-12-14","bis":"2026-12-19","z":["Milch"]},
-  {"m":"Lidl","p":"Pasta","i":"1 kg","preis":"1,35 €","von":"2026-12-14","bis":"2026-12-19","z":["Vollkorn-Fusilli","Vollkorn-Penne","Vollkorn-Spaghetti","Vollkorn-Makkaroni"],"tip":"keine Vollkorn-Nudeln"},
-  {"m":"Aldi Süd","p":"Hackfleisch gemischt XXL","i":"1 kg","preis":"6,99 €","von":"2026-12-14","bis":"2026-12-19","z":["Gemischtes Hack","Rinderhack"]},
-  {"m":"Aldi Süd","p":"Gulasch vom Schwein XXL","i":"1 kg","preis":"4,99 €","von":"2026-12-14","bis":"2026-12-19","z":["Schweinegulasch"]}
+  {
+   "m": "Lidl",
+   "p": "Frische Hähnchen-Brustfilets",
+   "i": "2 kg (Teilstücke)",
+   "preis": "16,49 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Hähnchenbrust"
+   ],
+   "tip": "Rest portionsweise einfrieren"
+  },
+  {
+   "m": "Lidl",
+   "p": "Frisches Rinder-Hackfleisch",
+   "i": "1 kg",
+   "preis": "9,49 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Rinderhack",
+    "Gemischtes Hack"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Frisches Schweine-Hackfleisch",
+   "i": "500 g",
+   "preis": "2,69 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Gemischtes Hack"
+   ],
+   "tip": "Schweinehack statt gemischtem Hack"
+  },
+  {
+   "m": "Lidl",
+   "p": "Frisches Schweinegulasch",
+   "i": "500 g",
+   "preis": "3,89 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Schweinegulasch"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Frische Schweine-Schnitzel",
+   "i": "600 g",
+   "preis": "5,39 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Schweineschnitzel"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Norwegische Lachs-Filetportionen ohne Haut",
+   "i": "250 g",
+   "preis": "4,99 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Lachsfilet"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Frische Norwegische Lachsfilet-Portion mit Haut",
+   "i": "300 g",
+   "preis": "5,79 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Lachsfilet"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Deutsches Suppengrün",
+   "i": "800 g",
+   "preis": "1,99 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Suppengrün",
+    "Knollensellerie",
+    "Lauch",
+    "Karotte"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Delikatess Kochschinken (Geflügelbrust)",
+   "i": "Packung",
+   "preis": "2,65 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Kochschinken"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Joghurt mild 3,5 %",
+   "i": "500 g",
+   "preis": "0,89 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Naturjoghurt"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Gouda gerieben",
+   "i": "250 g",
+   "preis": "1,79 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Gouda gerieben"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Philadelphia Frischkäse",
+   "i": "150 g",
+   "preis": "0,85 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Frischkäse"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Mozzarella",
+   "i": "125 g",
+   "preis": "0,75 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Mozzarella light"
+   ],
+   "tip": "normale statt light Variante"
+  },
+  {
+   "m": "Lidl",
+   "p": "Haltbare Milch 1,5/3,5 %",
+   "i": "1 l",
+   "preis": "0,79 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Milch"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Haltbare fettarme Milch 1,5 %",
+   "i": "1 l",
+   "preis": "0,85 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Milch"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Lasagne-Platten",
+   "i": "500 g",
+   "preis": "0,99 €",
+   "von": "2026-12-07",
+   "bis": "2026-12-31",
+   "z": [
+    "Lasagneplatten"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Pasta (Barilla)",
+   "i": "1 kg",
+   "preis": "1,35 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Vollkorn-Fusilli",
+    "Vollkorn-Penne",
+    "Vollkorn-Spaghetti",
+    "Vollkorn-Makkaroni"
+   ],
+   "tip": "keine Vollkorn-Nudeln"
+  },
+  {
+   "m": "Aldi Süd",
+   "p": "Hackfleisch gemischt XXL",
+   "i": "1 kg",
+   "preis": "6,99 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Gemischtes Hack",
+    "Rinderhack"
+   ]
+  },
+  {
+   "m": "Aldi Süd",
+   "p": "Gulasch vom Schwein XXL",
+   "i": "1 kg",
+   "preis": "4,99 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Schweinegulasch"
+   ]
+  },
+  {
+   "m": "Aldi Süd",
+   "p": "Puten-Geschnetzeltes XXL",
+   "i": "800 g",
+   "preis": "6,99 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Putengeschnetzeltes"
+   ]
+  },
+  {
+   "m": "Aldi Süd",
+   "p": "Puten-Schnitzel XXL",
+   "i": "1 kg",
+   "preis": "7,99 €",
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "z": [
+    "Putengeschnetzeltes"
+   ],
+   "tip": "in Streifen schneiden"
+  }
  ],
  "rezepte": [
-  {"id":"kw51-gulasch","neu":"2026-12-14","n":"Mildes Schweinegulasch mit Spätzle","t":55,"kcal":620,"p":38,"shelf":4,"frz":1,"base":"Nudeln",
-   "hide":"Suppengrün (Möhre, Sellerie, Lauch) und Paprika schmoren mit und werden zur Soße püriert.",
-   "ing":[["Schweinegulasch",110,"g","f"],["Suppengrün",80,"g","o",1],["Rote Paprika",50,"g","o",1],["Zwiebel",40,"g","o",1],["Passierte Tomaten",80,"ml","t"],["Eier-Spätzle (Kühlregal)",150,"g","m"],["Paprikapulver edelsüß",1,"TL","v"],["Rapsöl",8,"ml","v"]],
-   "st":["Gulasch in kleine Würfel schneiden, dann ist es schneller gar. In Öl kräftig anbraten.","Zwiebel, Suppengrün und Paprika grob schneiden, kurz mitbraten. Paprikapulver, Tomaten und 150 ml Wasser je Portion dazugeben.","Zugedeckt 40 Min. schmoren. Fleisch herausnehmen, Gemüse und Soße fein pürieren, Fleisch zurückgeben.","Spätzle erst beim Essen in der Pfanne erwärmen und getrennt vom Gulasch aufbewahren."]},
-  {"id":"kw51-hbn","neu":"2026-12-14","n":"Hähnchen-Brokkoli-Nudeln in Käsesoße","t":30,"kcal":600,"p":38,"shelf":3,"frz":0,"base":"Nudeln",
-   "hide":"Der Brokkoli wird weich gekocht und mit Milch und Käse zu einer hellen Soße püriert.",
-   "ing":[["Vollkorn-Fusilli",90,"g","t"],["Hähnchenbrust",110,"g","f"],["Brokkoli",100,"g","o",1],["Milch",100,"ml","m"],["Gouda gerieben",30,"g","m"],["Rapsöl",5,"ml","v"]],
-   "st":["Nudeln kochen. In den letzten 8 Minuten den Brokkoli in einem zweiten Topf weich kochen.","Brokkoli abgießen, mit Milch und Käse fein pürieren, salzen.","Hähnchen würfeln und in Öl 6 Min. braten.","Nudeln, Hähnchen und Soße mischen. Beim Aufwärmen einen Schuss Milch dazugeben."]},
-  {"id":"kw51-capr","neu":"2026-12-14","n":"Ofen-Hähnchen Caprese mit Kartoffeln","t":45,"kcal":590,"p":42,"shelf":3,"frz":0,"oven":1,"base":"Kartoffel",
-   "hide":"Unter dem Mozzarella liegt eine Tomatensoße mit pürierter roter Paprika und Möhre.",
-   "ing":[["Hähnchenbrust",130,"g","f"],["Mozzarella light",60,"g","m"],["Passierte Tomaten",100,"ml","t"],["Rote Paprika",50,"g","o",1],["Karotte",40,"g","o",1],["Kartoffeln festkochend",220,"g","o"],["Olivenöl",8,"ml","v"],["Oregano",0.5,"TL","v"]],
-   "st":["Ofen auf 200 °C vorheizen. Kartoffeln vierteln, mit der Hälfte vom Öl und Salz aufs Blech geben, 35 Min. backen.","Paprika und Möhre klein schneiden, mit den Tomaten 10 Min. köcheln, pürieren, mit Oregano und Salz würzen.","Hähnchen in eine Form legen, Soße darüber, Mozzarella in Scheiben obendrauf.","Hähnchen nach 10 Min. mit in den Ofen schieben und 20–25 Min. garen, bis es innen durch ist."]}
+  {
+   "id": "kw51-gulasch",
+   "neu": "2026-12-14",
+   "n": "Mildes Schweinegulasch mit Spätzle",
+   "t": 55,
+   "kcal": 620,
+   "p": 38,
+   "shelf": 4,
+   "frz": 1,
+   "base": "Nudeln",
+   "hide": "Suppengrün (Möhre, Sellerie, Lauch) und Paprika schmoren mit und werden zur Soße püriert.",
+   "ing": [
+    [
+     "Schweinegulasch",
+     110,
+     "g",
+     "f"
+    ],
+    [
+     "Suppengrün",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Rote Paprika",
+     50,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Zwiebel",
+     40,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Passierte Tomaten",
+     80,
+     "ml",
+     "t"
+    ],
+    [
+     "Eier-Spätzle (Kühlregal)",
+     150,
+     "g",
+     "m"
+    ],
+    [
+     "Paprikapulver edelsüß",
+     1,
+     "TL",
+     "v"
+    ],
+    [
+     "Rapsöl",
+     8,
+     "ml",
+     "v"
+    ]
+   ],
+   "st": [
+    "Gulasch in kleine Würfel schneiden, dann ist es schneller gar. In Öl kräftig anbraten.",
+    "Zwiebel, Suppengrün und Paprika grob schneiden, kurz mitbraten. Paprikapulver, Tomaten und 150 ml Wasser je Portion dazugeben.",
+    "Zugedeckt 40 Min. schmoren. Fleisch herausnehmen, Gemüse und Soße fein pürieren, Fleisch zurückgeben.",
+    "Spätzle erst beim Essen in der Pfanne erwärmen und getrennt vom Gulasch aufbewahren."
+   ]
+  },
+  {
+   "id": "kw51-hbn",
+   "neu": "2026-12-14",
+   "n": "Hähnchen-Brokkoli-Nudeln in Käsesoße",
+   "t": 30,
+   "kcal": 600,
+   "p": 38,
+   "shelf": 3,
+   "frz": 0,
+   "base": "Nudeln",
+   "hide": "Der Brokkoli wird weich gekocht und mit Milch und Käse zu einer hellen Soße püriert.",
+   "ing": [
+    [
+     "Vollkorn-Fusilli",
+     90,
+     "g",
+     "t"
+    ],
+    [
+     "Hähnchenbrust",
+     110,
+     "g",
+     "f"
+    ],
+    [
+     "Brokkoli",
+     100,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Milch",
+     100,
+     "ml",
+     "m"
+    ],
+    [
+     "Gouda gerieben",
+     30,
+     "g",
+     "m"
+    ],
+    [
+     "Rapsöl",
+     5,
+     "ml",
+     "v"
+    ]
+   ],
+   "st": [
+    "Nudeln kochen. In den letzten 8 Minuten den Brokkoli in einem zweiten Topf weich kochen.",
+    "Brokkoli abgießen, mit Milch und Käse fein pürieren, salzen.",
+    "Hähnchen würfeln und in Öl 6 Min. braten.",
+    "Nudeln, Hähnchen und Soße mischen. Beim Aufwärmen einen Schuss Milch dazugeben."
+   ]
+  },
+  {
+   "id": "kw51-capr",
+   "neu": "2026-12-14",
+   "n": "Ofen-Hähnchen Caprese mit Kartoffeln",
+   "t": 45,
+   "kcal": 590,
+   "p": 42,
+   "shelf": 3,
+   "frz": 0,
+   "oven": 1,
+   "base": "Kartoffel",
+   "hide": "Unter dem Mozzarella liegt eine Tomatensoße mit pürierter roter Paprika und Möhre.",
+   "ing": [
+    [
+     "Hähnchenbrust",
+     130,
+     "g",
+     "f"
+    ],
+    [
+     "Mozzarella light",
+     60,
+     "g",
+     "m"
+    ],
+    [
+     "Passierte Tomaten",
+     100,
+     "ml",
+     "t"
+    ],
+    [
+     "Rote Paprika",
+     50,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Karotte",
+     40,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Kartoffeln festkochend",
+     220,
+     "g",
+     "o"
+    ],
+    [
+     "Olivenöl",
+     8,
+     "ml",
+     "v"
+    ],
+    [
+     "Oregano",
+     0.5,
+     "TL",
+     "v"
+    ]
+   ],
+   "st": [
+    "Ofen auf 200 °C vorheizen. Kartoffeln vierteln, mit der Hälfte vom Öl und Salz aufs Blech geben, 35 Min. backen.",
+    "Paprika und Möhre klein schneiden, mit den Tomaten 10 Min. köcheln, pürieren, mit Oregano und Salz würzen.",
+    "Hähnchen in eine Form legen, Soße darüber, Mozzarella in Scheiben obendrauf.",
+    "Hähnchen nach 10 Min. mit in den Ofen schieben und 20–25 Min. garen, bis es innen durch ist."
+   ]
+  },
+  {
+   "id": "kw51-pute",
+   "neu": "2026-12-14",
+   "n": "Puten-Geschnetzeltes in Rahmsoße mit Reis",
+   "t": 35,
+   "kcal": 610,
+   "p": 41,
+   "bst": 5,
+   "shelf": 3,
+   "frz": 1,
+   "base": "Reis",
+   "hide": "Suppengrün und Zwiebel köcheln in der Soße mit und werden mit Frischkäse und Milch fein püriert. Die Soße wird hell und cremig.",
+   "px": 5192403,
+   "ing": [
+    [
+     "Putengeschnetzeltes",
+     130,
+     "g",
+     "f"
+    ],
+    [
+     "Suppengrün",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Zwiebel",
+     30,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Frischkäse",
+     30,
+     "g",
+     "m"
+    ],
+    [
+     "Milch",
+     80,
+     "ml",
+     "m"
+    ],
+    [
+     "Vollkornreis",
+     70,
+     "g",
+     "t"
+    ],
+    [
+     "Gemüsebrühe (Pulver)",
+     1,
+     "TL",
+     "v"
+    ],
+    [
+     "Paprikapulver edelsüß",
+     0.5,
+     "TL",
+     "v"
+    ],
+    [
+     "Rapsöl",
+     8,
+     "ml",
+     "v"
+    ]
+   ],
+   "st": [
+    "Reis nach Packung kochen, das dauert etwa 30 Min.",
+    "Suppengrün und Zwiebel klein schneiden und mit 100 ml Wasser je Portion und der Brühe 12 Min. weich kochen.",
+    "Gemüse mit Milch und Frischkäse fein pürieren.",
+    "Putenstreifen in Öl rundherum anbraten, Paprikapulver darüber, Soße dazugeben und 5 Min. leise köcheln. Mit Salz und Pfeffer abschmecken.",
+    "Reis und Geschnetzeltes getrennt in Boxen füllen. Beim Aufwärmen einen Schluck Wasser in die Soße geben."
+   ]
+  },
+  {
+   "id": "kw51-hirten",
+   "neu": "2026-12-14",
+   "n": "Hirtenauflauf mit Kartoffelhaube",
+   "t": 55,
+   "kcal": 650,
+   "p": 35,
+   "bst": 8,
+   "shelf": 3,
+   "frz": 1,
+   "oven": 1,
+   "base": "Kartoffel",
+   "hide": "Suppengrün und Zwiebel werden fein gerieben in der Hacksoße mitgeschmort. Unter der goldenen Kartoffelhaube sieht man davon nichts.",
+   "px": 6163259,
+   "ing": [
+    [
+     "Rinderhack",
+     110,
+     "g",
+     "f"
+    ],
+    [
+     "Suppengrün",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Zwiebel",
+     30,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Passierte Tomaten",
+     80,
+     "ml",
+     "t"
+    ],
+    [
+     "Kartoffeln mehligkochend",
+     220,
+     "g",
+     "o"
+    ],
+    [
+     "Milch",
+     60,
+     "ml",
+     "m"
+    ],
+    [
+     "Butter",
+     5,
+     "g",
+     "m"
+    ],
+    [
+     "Gouda gerieben",
+     20,
+     "g",
+     "m"
+    ],
+    [
+     "Oregano",
+     0.5,
+     "TL",
+     "v"
+    ],
+    [
+     "Rapsöl",
+     5,
+     "ml",
+     "v"
+    ]
+   ],
+   "st": [
+    "Kartoffeln schälen, in Stücke schneiden und 20 Min. in Salzwasser weich kochen. Ofen auf 200 °C vorheizen.",
+    "Suppengrün und Zwiebel fein reiben. Hack in Öl krümelig braten, Gemüse 3 Min. mitbraten.",
+    "Tomaten und Oregano dazugeben, 10 Min. köcheln, mit Salz und Pfeffer abschmecken. In eine Auflaufform geben.",
+    "Kartoffeln mit Milch und Butter zu Püree stampfen, auf dem Hack verstreichen und mit Käse bestreuen.",
+    "20 Min. backen, bis die Haube goldbraun ist. Vor dem Portionieren kurz abkühlen lassen."
+   ]
+  }
  ]
 }
