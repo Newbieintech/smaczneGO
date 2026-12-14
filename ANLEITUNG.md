@@ -86,3 +86,9 @@ Die Fotos bleiben nur auf deinem iPhone, in der App. Sie werden nicht hochgelade
 - **Heute**: Auf der Startseite (Woche) steht oben, was es heute gibt, ob es aus dem Kühlschrank oder Gefrierfach kommt und wie du es am besten aufwärmst. Dort steht auch, wenn du abends etwas zum Auftauen in den Kühlschrank legen solltest oder morgen Kochtag ist.
 - **Zeitplan am Kochtag**: Unter Prep zeigt „Zeitplan“ alle Schritte aller Gerichte in einer sinnvollen Reihenfolge mit Uhrzeit ab Kochbeginn. „Nach Gericht“ zeigt die alte Ansicht. Häkchen gelten in beiden Ansichten.
 - **Sicherung**: Unter Familie → Daten → „Sicherung speichern“ speicherst du Pläne, Lieblinge, Häkchen und eigene Fotos als Datei, z. B. in „Dateien“ oder iCloud Drive. Mit „Sicherung laden“ holst du sie zurück, auch auf einem neuen iPhone.
+
+## Neu: Kinder-Bewertung, Box-Etiketten, „Habe ich immer da“
+
+- **Kinder-Bewertung**: Auf der Startseite unter jedem Essen „Wie hat es den Kindern geschmeckt?“, oder im Rezept ganz unten. Pro Kind „Lecker“, „Geht so“ oder „Nö“. Beliebtes plant die App öfter ein, Unbeliebtes seltener. Unter Rezepte zeigt der Filter „Kinder-Hits“ die Lieblinge. Namen der Kinder kannst du unter Familie eintragen.
+- **Box-Etiketten**: Unter Prep steht für jede Box Tag, Mahlzeit, Gericht, bis wann essen (oder einfrieren) und die Portionsgröße je Person. Mit „Drucken“ als Etiketten drucken.
+- **Habe ich immer da**: In der Einkaufsliste mit dem Häuschen neben einem Artikel merken, dass du ihn immer da hast. Er verschwindet dann von der Liste, bis du „Wieder kaufen“ tippst.
