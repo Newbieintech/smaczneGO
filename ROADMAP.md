@@ -4,7 +4,6 @@ Die wöchentliche Automation nimmt jeden Samstag den **obersten offenen Punkt**,
 
 ## Offen
 
-- [ ] Einkaufsliste nach Markt aufteilen (Lidl, Aldi Süd, REWE) mit geschätzten Kosten aus den Angebotspreisen
 - [ ] Kochtage als Erinnerung in den iPhone-Kalender übernehmen (.ics-Datei mit Mo/Do bzw. Fr, Uhrzeit wählbar)
 - [ ] Wochenplan teilen (WhatsApp/Nachrichten über das Teilen-Menü, als schöner Text)
 - [ ] Bessere Fotos für „Hulk-Pfannkuchen“ und „Flammkuchen“ (passende Pexels-Fotos, Bild vorher ansehen)
@@ -15,6 +14,7 @@ Die wöchentliche Automation nimmt jeden Samstag den **obersten offenen Punkt**,
 
 ## Erledigt
 
+- [x] Einkaufsliste nach Markt mit geschätzten Kosten (19.12.2026)
 - [x] Datensicherung speichern und laden (14.12.2026)
 - [x] „Heute“-Karte mit Aufwärm-Tipps und Auftau-Erinnerung (14.12.2026)
 - [x] Zeitplan für den Kochtag (14.12.2026)

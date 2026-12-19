@@ -654,8 +654,13 @@ function vShop(){
   const pan=S.pan||[],main=list.filter(i=>i.c!=='v'&&!pan.includes(i.n)),have=list.filter(i=>pan.includes(i.n)),open=main.filter(i=>!S.checks[kp+i.n+'|'+i.u]).length;
   const row=(i,s)=>`<div class="srow">${ckRow(kp+i.n+'|'+i.u,esc(i.n),fmtQ(i.v,i.u),s||'')}<button class="pan" data-act="pan" data-n="${esc(i.n)}" aria-label="${esc(i.n)}: habe ich immer da" title="Habe ich immer da">${ICON_HOME}</button></div>`;
   const sub=i=>(om[i.n]||[]).map(o=>esc(offTxt(o))).join('<br>');
-  let h=weekNav()+`<div class="sec"><h2>Einkaufsliste</h2><div class="row"><button class="btn sm" data-act="copy">Kopieren</button><button class="btn sm" data-act="unck">Häkchen weg</button></div></div><div class="panel"><h3>Für welche Tage kaufst du ein?</h3><div class="chips dchips" role="group" aria-label="Tage auswählen">${DAYS.map((d,i)=>`<button class="chip" data-act="sday" data-d="${i}" aria-pressed="${days.includes(i)}" aria-label="${d}, ${dm(addD(mon,i))}">${SH[i]}<small>${dm(addD(mon,i))}</small></button>`).join('')}</div><div class="chips" style="margin-top:8px">${bl.map(b=>`<button class="chip" data-act="spre" data-days="${b.days.join('')}" aria-pressed="${b.days.join()===dk}">Kochtag ${SH[b.d]} (${b.days.map(x=>SH[x]).join(', ')})</button>`).join('')}<button class="chip" data-act="spre" data-days="0123456" aria-pressed="${dk==='0,1,2,3,4,5,6'}">Ganze Woche</button></div></div><p class="meta">${days.length?`Einkauf für ${dayList(days)} · noch ${open} von ${main.length} Artikeln offen`:'Wähle oben mindestens einen Tag.'}</p><div id="cpy"></div><div class="panel">`;
-  for(const c of['o','f','m','b','t','k']){const it=main.filter(i=>i.c===c);if(!it.length)continue;h+=`<div class="cat">${CAT[c]}</div>`+it.map(i=>row(i,sub(i))).join('')}
+  let h=weekNav()+`<div class="sec"><h2>Einkaufsliste</h2><div class="row"><button class="btn sm" data-act="copy">Kopieren</button><button class="btn sm" data-act="unck">Häkchen weg</button></div></div><div class="panel"><h3>Für welche Tage kaufst du ein?</h3><div class="chips dchips" role="group" aria-label="Tage auswählen">${DAYS.map((d,i)=>`<button class="chip" data-act="sday" data-d="${i}" aria-pressed="${days.includes(i)}" aria-label="${d}, ${dm(addD(mon,i))}">${SH[i]}<small>${dm(addD(mon,i))}</small></button>`).join('')}</div><div class="chips" style="margin-top:8px">${bl.map(b=>`<button class="chip" data-act="spre" data-days="${b.days.join('')}" aria-pressed="${b.days.join()===dk}">Kochtag ${SH[b.d]} (${b.days.map(x=>SH[x]).join(', ')})</button>`).join('')}<button class="chip" data-act="spre" data-days="0123456" aria-pressed="${dk==='0,1,2,3,4,5,6'}">Ganze Woche</button></div></div><p class="meta">${days.length?`Einkauf für ${dayList(days)} · noch ${open} von ${main.length} Artikeln offen`:'Wähle oben mindestens einen Tag.'}</p><div class="chips" role="group" aria-label="Liste sortieren" style="margin-bottom:10px"><button class="chip" data-act="sv" data-v="kat" aria-pressed="${S.sv!=='markt'}">Nach Abteilung</button><button class="chip" data-act="sv" data-v="markt" aria-pressed="${S.sv==='markt'}">Nach Markt</button></div><div id="cpy"></div><div class="panel">`;
+  if(S.sv==='markt'){
+    const G=shopGroups(main,om),tot=G.reduce((a,x)=>a+x.sum,0);
+    h+=tot?`<p class="hint" style="margin:0 0 6px">Angebotsartikel zusammen ca. <b>${fmtE(tot)}</b>. Geschätzt aus Packungsgrößen und Angebotspreisen. Artikel ohne Angebot kommen noch dazu.</p>`:'';
+    for(const x of G)h+=(x.m?`<div class="cat"><span class="${mkClass(x.m)}">${esc(x.m)}</span>${x.it.length} Artikel${x.sum?' · ca. '+fmtE(x.sum):''}</div>`:`<div class="cat">Ohne Angebot, egal wo (${x.it.length})</div>`)+x.it.map(({i,b})=>row(i,b?esc(offLine(b)):'')).join('');
+  }
+  else for(const c of['o','f','m','b','t','k']){const it=main.filter(i=>i.c===c);if(!it.length)continue;h+=`<div class="cat">${CAT[c]}</div>`+it.map(i=>row(i,sub(i))).join('')}
   const vr=list.filter(i=>i.c==='v'&&!pan.includes(i.n));
   if(vr.length)h+=`<details><summary class="cat">Vorrat prüfen (${vr.length})</summary>${vr.map(i=>row(i)).join('')}</details>`;
   if(have.length)h+=`<details><summary class="cat">Habe ich immer da (${have.length})</summary><p class="hint">Diese Zutaten stehen nicht mehr auf der Liste. Tippe auf „Wieder kaufen“, wenn etwas leer ist.</p>${have.map(i=>`<div class="row" style="flex-wrap:nowrap;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${esc(i.n)} <span class="meta">${fmtQ(i.v,i.u)}</span></span><button class="btn sm" data-act="pan" data-n="${esc(i.n)}">Wieder kaufen</button></div>`).join('')}</details>`;
@@ -663,9 +668,26 @@ function vShop(){
   h+=`</div><div class="panel"><h3>Eigene Artikel</h3><form class="row" data-form="extra"><input class="inp" id="xin" style="flex:1" placeholder="z. B. Bananen, Brot, Kaffee" aria-label="Artikel hinzufügen"><button class="btn pri">Dazu</button></form>${S.extra.map((x,i)=>`<div class="row" style="flex-wrap:nowrap">${ckRow('x|'+i+'|'+x,esc(x))}<button class="btn sm" data-act="xdel" data-i="${i}" aria-label="${esc(x)} entfernen">Entfernen</button></div>`).join('')}</div>`;
   return h;
 }
+/* Einkauf nach Markt: günstigstes passendes Angebot je Artikel, Kosten aus Packungsgröße und Preis geschätzt */
+const eur=x=>{const m=String(x).match(/(\d+)[,.](\d{2})/);return m?+(m[1]+'.'+m[2]):NaN};
+const fmtE=v=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+function packOf(o){
+  const t=String(o.i||'').replace(/\s+/g,' ');let m=t.match(/(\d+)\s*[x×]\s*(\d+(?:,\d+)?)\s*(kg|g|ml|l)\b/i),n=1,q,u;
+  if(m){n=+m[1];q=m[2];u=m[3]}else{m=t.match(/(\d+(?:,\d+)?)\s*(kg|g|ml|l)\b/i);if(!m)return null;q=m[1];u=m[2]}
+  q=+q.replace(',','.')*n;u=u.toLowerCase();if(u==='kg'){q*=1000;u='g'}if(u==='l'){q*=1000;u='ml'}return q>0?{q,u}:null;
+}
+function offCost(i,o){const pr=eur(o.preis),pk=packOf(o);if(!pk||isNaN(pr)||pk.u!==i.u)return null;const n=Math.max(1,Math.ceil(i.v/pk.q-0.05));return{n,sum:n*pr}}
+function bestOffer(i,om){let best=null;for(const o of om[i.n]||[]){const c=offCost(i,o),v=c?c.sum:Infinity;if(!best||v<best.v)best={o,c,v}}return best}
+function shopGroups(items,om){
+  const g={};for(const i of items){const b=bestOffer(i,om),k=b?b.o.m:'';(g[k]=g[k]||[]).push({i,b})}
+  return S.set.markets.filter(m=>g[m]).concat(g['']?['']:[]).map(m=>({m,it:g[m],sum:g[m].reduce((a,x)=>a+(x.b&&x.b.c?x.b.c.sum:0),0)}));
+}
+const offLine=b=>b.o.p+(b.o.i?' ('+b.o.i+')':'')+(b.c?': '+b.c.n+' × '+b.o.preis+' = '+fmtE(b.c.sum):' für '+b.o.preis)+(b.o.tip?', '+b.o.tip:'');
+
 function shopText(){
   const days=shopDays(),pan=S.pan||[],list=shopList(days).filter(i=>!pan.includes(i.n)),om=offerMap(S.sel);let t='Einkauf für '+dayList(days)+'\n';
-  for(const c of['o','f','m','b','t','k','v']){const it=list.filter(i=>i.c===c);if(!it.length)continue;t+='\n'+CAT[c]+'\n'+it.map(i=>'- '+fmtQ(i.v,i.u)+' '+i.n+((om[i.n]||[]).length?' (Angebot: '+om[i.n].map(o=>o.m+' '+o.preis).join(', ')+')':'')).join('\n')+'\n'}
+  if(S.sv==='markt'){for(const x of shopGroups(list.filter(i=>i.c!=='v'),om))t+='\n'+(x.m?x.m+(x.sum?' (ca. '+fmtE(x.sum)+')':''):'Ohne Angebot')+'\n'+x.it.map(({i,b})=>'- '+fmtQ(i.v,i.u)+' '+i.n+(b?' ('+offLine(b)+')':'')).join('\n')+'\n';const vr=list.filter(i=>i.c==='v');if(vr.length)t+='\n'+CAT.v+'\n'+vr.map(i=>'- '+fmtQ(i.v,i.u)+' '+i.n).join('\n')+'\n'}
+  else for(const c of['o','f','m','b','t','k','v']){const it=list.filter(i=>i.c===c);if(!it.length)continue;t+='\n'+CAT[c]+'\n'+it.map(i=>'- '+fmtQ(i.v,i.u)+' '+i.n+((om[i.n]||[]).length?' (Angebot: '+om[i.n].map(o=>o.m+' '+o.preis).join(', ')+')':'')).join('\n')+'\n'}
   if(S.extra.length)t+='\nExtra\n'+S.extra.map(x=>'- '+x).join('\n');
   return t;
 }
@@ -752,6 +774,7 @@ document.addEventListener('click',e=>{
   else if(a==='fav'||a==='no'){const L=S[a];const i=L.indexOf(id);i<0?L.push(id):L.splice(i,1);save();openR(id);if(S.tab==='rezepte')rList()}
   else if(a==='pb'){S.pb=+t.dataset.i;save();render()}
   else if(a==='pv'){S.pv=t.dataset.v;save();render()}
+  else if(a==='sv'){S.sv=t.dataset.v;save();render()}
   else if(a==='goprep'){S.sel=t.dataset.w;S.pb=+t.dataset.i;S.tab='prep';save();render();scrollTo(0,0)}
   else if(a==='goshop'){S.sel=t.dataset.w;S.tab='einkauf';save();setShopDays(t.dataset.days.split('').map(Number));scrollTo(0,0)}
   else if(a==='plab'){document.body.classList.add('plab');window.print();setTimeout(()=>document.body.classList.remove('plab'),500)}

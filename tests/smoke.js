@@ -13,6 +13,9 @@ for(const [w,date] of [[390,'2026-12-14T09:00:00'],[375,'2026-12-16T12:00:00'],[
     const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,`${date} ${t} zu breit (${sw})`)}
   await p.click('[data-act=tab][data-t=prep]');
   for(const v of['zeit','ger']){await p.click(`[data-act=pv][data-v=${v}]`);ok(await p.locator('#app .ck').count()>3,date+' Prep '+v+' leer')}
+  await p.click('[data-act=tab][data-t=einkauf]');await p.click('[data-act=sv][data-v=markt]');ok(await p.locator('#app .cat').count()>0,date+' Einkauf nach Markt leer');
+  {const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,date+' Markt-Ansicht zu breit')}
+  await p.click('[data-act=sv][data-v=kat]');
   await p.click('[data-act=tab][data-t=woche]');await p.click('[data-act=wk][data-d="1"]');await p.click('[data-act=gen]');
   ok(await p.locator('.day').count()===7,date+' nächste Woche kein Plan');
   const imgs=await p.locator('.slot img').evaluateAll(a=>a.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src));ok(!imgs.filter(s=>!/pexels/.test(s)).length,date+' kaputte Bilder '+imgs);

@@ -92,3 +92,7 @@ Die Fotos bleiben nur auf deinem iPhone, in der App. Sie werden nicht hochgelade
 - **Kinder-Bewertung**: Auf der Startseite unter jedem Essen „Wie hat es den Kindern geschmeckt?“, oder im Rezept ganz unten. Pro Kind „Lecker“, „Geht so“ oder „Nö“. Beliebtes plant die App öfter ein, Unbeliebtes seltener. Unter Rezepte zeigt der Filter „Kinder-Hits“ die Lieblinge. Namen der Kinder kannst du unter Familie eintragen.
 - **Box-Etiketten**: Unter Prep steht für jede Box Tag, Mahlzeit, Gericht, bis wann essen (oder einfrieren) und die Portionsgröße je Person. Mit „Drucken“ als Etiketten drucken.
 - **Habe ich immer da**: In der Einkaufsliste mit dem Häuschen neben einem Artikel merken, dass du ihn immer da hast. Er verschwindet dann von der Liste, bis du „Wieder kaufen“ tippst.
+
+## Neu: Einkaufsliste nach Markt
+
+Unter Einkauf kannst du zwischen „Nach Abteilung“ und „Nach Markt“ wählen. „Nach Markt“ sortiert alles, was gerade im Angebot ist, nach Lidl, Aldi Süd und REWE und schätzt die Kosten aus Packungsgröße und Angebotspreis. Alles ohne Angebot steht unter „Ohne Angebot, egal wo“. Häkchen gelten in beiden Ansichten, und „Kopieren“ übernimmt die gewählte Sortierung.
