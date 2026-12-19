@@ -1,72 +1,37 @@
 {
- "stand": "2026-12-12",
+ "stand": "2026-12-19",
  "region": "Köln",
- "hinweis": "Preise aus den Prospekt-Daten (kaufDA, Standort Köln) und von aldi-sued.de. REWE-Angebote für 14. bis 19.12. waren am 12.12. noch nicht online. Ohne Gewähr, im Laden können Preise abweichen.",
+ "hinweis": "Preise aus den Prospekt-Daten (kaufDA, Standort Köln) und von aldi-sued.de. REWE-Angebote für 21. bis 24.12. waren am 19.12. noch nicht online. Weihnachtswoche: Die Lidl-Angebote gelten bis Heiligabend, am 25. und 26.12. sind die Läden zu. Ohne Gewähr, im Laden können Preise abweichen.",
  "angebote": [
   {
    "m": "Lidl",
    "p": "Frische Hähnchen-Brustfilets",
-   "i": "2 kg (Teilstücke)",
-   "preis": "16,49 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
+   "i": "600 g (Teilstücke)",
+   "preis": "4,99 €",
+   "von": "2026-12-20",
+   "bis": "2026-12-24",
    "z": [
     "Hähnchenbrust"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Frisches Hackfleisch, gemischt",
+   "i": "1,2 kg",
+   "preis": "5,99 €",
+   "von": "2026-12-20",
+   "bis": "2026-12-24",
+   "z": [
+    "Gemischtes Hack"
    ],
    "tip": "Rest portionsweise einfrieren"
-  },
-  {
-   "m": "Lidl",
-   "p": "Frisches Rinder-Hackfleisch",
-   "i": "1 kg",
-   "preis": "9,49 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Rinderhack",
-    "Gemischtes Hack"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Frisches Schweine-Hackfleisch",
-   "i": "500 g",
-   "preis": "2,69 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Gemischtes Hack"
-   ],
-   "tip": "Schweinehack statt gemischtem Hack"
-  },
-  {
-   "m": "Lidl",
-   "p": "Frisches Schweinegulasch",
-   "i": "500 g",
-   "preis": "3,89 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Schweinegulasch"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Frische Schweine-Schnitzel",
-   "i": "600 g",
-   "preis": "5,39 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Schweineschnitzel"
-   ]
   },
   {
    "m": "Lidl",
    "p": "Norwegische Lachs-Filetportionen ohne Haut",
    "i": "250 g",
    "preis": "4,99 €",
-   "von": "2026-12-07",
+   "von": "2026-12-12",
    "bis": "2026-12-31",
    "z": [
     "Lachsfilet"
@@ -77,7 +42,7 @@
    "p": "Frische Norwegische Lachsfilet-Portion mit Haut",
    "i": "300 g",
    "preis": "5,79 €",
-   "von": "2026-12-07",
+   "von": "2026-12-12",
    "bis": "2026-12-31",
    "z": [
     "Lachsfilet"
@@ -85,83 +50,13 @@
   },
   {
    "m": "Lidl",
-   "p": "Deutsches Suppengrün",
-   "i": "800 g",
-   "preis": "1,99 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
+   "p": "Bio Mini-Möhren",
+   "i": "200 g",
+   "preis": "1,19 €",
+   "von": "2026-12-20",
+   "bis": "2026-12-24",
    "z": [
-    "Suppengrün",
-    "Knollensellerie",
-    "Lauch",
     "Karotte"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Delikatess Kochschinken (Geflügelbrust)",
-   "i": "Packung",
-   "preis": "2,65 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Kochschinken"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Joghurt mild 3,5 %",
-   "i": "500 g",
-   "preis": "0,89 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Naturjoghurt"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Gouda gerieben",
-   "i": "250 g",
-   "preis": "1,79 €",
-   "von": "2026-12-07",
-   "bis": "2026-12-31",
-   "z": [
-    "Gouda gerieben"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Philadelphia Frischkäse",
-   "i": "150 g",
-   "preis": "0,85 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Frischkäse"
-   ]
-  },
-  {
-   "m": "Lidl",
-   "p": "Mozzarella",
-   "i": "125 g",
-   "preis": "0,75 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Mozzarella light"
-   ],
-   "tip": "normale statt light Variante"
-  },
-  {
-   "m": "Lidl",
-   "p": "Haltbare Milch 1,5/3,5 %",
-   "i": "1 l",
-   "preis": "0,79 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Milch"
    ]
   },
   {
@@ -169,7 +64,7 @@
    "p": "Haltbare fettarme Milch 1,5 %",
    "i": "1 l",
    "preis": "0,85 €",
-   "von": "2026-12-07",
+   "von": "2026-12-12",
    "bis": "2026-12-31",
    "z": [
     "Milch"
@@ -177,10 +72,44 @@
   },
   {
    "m": "Lidl",
+   "p": "Haltbare Vollmilch 3,5 %",
+   "i": "1 l",
+   "preis": "0,95 €",
+   "von": "2026-12-12",
+   "bis": "2026-12-31",
+   "z": [
+    "Milch"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Joghurt mild 3,5 %",
+   "i": "500 g",
+   "preis": "0,89 €",
+   "von": "2026-12-12",
+   "bis": "2026-12-31",
+   "z": [
+    "Naturjoghurt"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Maccaroni",
+   "i": "500 g",
+   "preis": "0,59 €",
+   "von": "2026-12-12",
+   "bis": "2026-12-31",
+   "z": [
+    "Vollkorn-Makkaroni"
+   ],
+   "tip": "keine Vollkornnudeln"
+  },
+  {
+   "m": "Lidl",
    "p": "Lasagne-Platten",
    "i": "500 g",
    "preis": "0,99 €",
-   "von": "2026-12-07",
+   "von": "2026-12-12",
    "bis": "2026-12-31",
    "z": [
     "Lasagneplatten"
@@ -188,18 +117,25 @@
   },
   {
    "m": "Lidl",
-   "p": "Pasta (Barilla)",
-   "i": "1 kg",
-   "preis": "1,35 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
+   "p": "Delikatess Kochschinken (Geflügelbrust)",
+   "i": "Packung",
+   "preis": "2,65 €",
+   "von": "2026-12-12",
+   "bis": "2026-12-31",
    "z": [
-    "Vollkorn-Fusilli",
-    "Vollkorn-Penne",
-    "Vollkorn-Spaghetti",
-    "Vollkorn-Makkaroni"
-   ],
-   "tip": "keine Vollkorn-Nudeln"
+    "Kochschinken"
+   ]
+  },
+  {
+   "m": "Lidl",
+   "p": "Delikatess Schinkenwürfel",
+   "i": "250 g",
+   "preis": "1,99 €",
+   "von": "2026-12-12",
+   "bis": "2026-12-31",
+   "z": [
+    "Kochschinken"
+   ]
   },
   {
    "m": "Aldi Süd",
@@ -207,45 +143,11 @@
    "i": "1 kg",
    "preis": "6,99 €",
    "von": "2026-12-14",
-   "bis": "2026-12-19",
+   "bis": "2026-12-24",
    "z": [
-    "Gemischtes Hack",
-    "Rinderhack"
-   ]
-  },
-  {
-   "m": "Aldi Süd",
-   "p": "Gulasch vom Schwein XXL",
-   "i": "1 kg",
-   "preis": "4,99 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Schweinegulasch"
-   ]
-  },
-  {
-   "m": "Aldi Süd",
-   "p": "Puten-Geschnetzeltes XXL",
-   "i": "800 g",
-   "preis": "6,99 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Putengeschnetzeltes"
-   ]
-  },
-  {
-   "m": "Aldi Süd",
-   "p": "Puten-Schnitzel XXL",
-   "i": "1 kg",
-   "preis": "7,99 €",
-   "von": "2026-12-14",
-   "bis": "2026-12-19",
-   "z": [
-    "Putengeschnetzeltes"
+    "Gemischtes Hack"
    ],
-   "tip": "in Streifen schneiden"
+   "tip": "laut aldi-sued.de seit 14.12., Enddatum nicht angegeben"
   }
  ],
  "rezepte": [
@@ -612,6 +514,279 @@
     "Kartoffeln mit Milch und Butter zu Püree stampfen, auf dem Hack verstreichen und mit Käse bestreuen.",
     "20 Min. backen, bis die Haube goldbraun ist. Vor dem Portionieren kurz abkühlen lassen."
    ]
+  },
+  {
+   "id": "kw52-hlasa",
+   "neu": "2026-12-21",
+   "n": "Hähnchen-Lasagne mit heller Möhrensoße",
+   "t": 55,
+   "kcal": 640,
+   "p": 42,
+   "bst": 7,
+   "shelf": 3,
+   "frz": 1,
+   "oven": 1,
+   "base": "Nudeln",
+   "hide": "Karotte, Blumenkohl und Zwiebel werden weich gekocht und in die helle Soße püriert. Sie schmeckt dann einfach cremig.",
+   "reh": "Abgedeckt in der Mikrowelle (3–4 Min.) oder im Ofen bei 180 °C ca. 15 Min. Einen Löffel Wasser darüber, dann bleibt sie saftig.",
+   "ing": [
+    [
+     "Lasagneplatten",
+     60,
+     "g",
+     "t"
+    ],
+    [
+     "Hähnchenbrust",
+     120,
+     "g",
+     "f"
+    ],
+    [
+     "Karotte",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Blumenkohl",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Zwiebel",
+     20,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Milch",
+     150,
+     "ml",
+     "m"
+    ],
+    [
+     "Weizenmehl",
+     10,
+     "g",
+     "t"
+    ],
+    [
+     "Butter",
+     8,
+     "g",
+     "m"
+    ],
+    [
+     "Mozzarella light",
+     40,
+     "g",
+     "m"
+    ],
+    [
+     "Passierte Tomaten",
+     80,
+     "ml",
+     "t"
+    ],
+    [
+     "Oregano",
+     0.5,
+     "TL",
+     "v"
+    ]
+   ],
+   "st": [
+    "Ofen auf 190 °C vorheizen. Karotte, Blumenkohl und Zwiebel klein schneiden und in wenig Wasser 12 Min. weich kochen.",
+    "Hähnchen klein würfeln und in etwas Butter 5 Min. rundum anbraten, salzen.",
+    "Restliche Butter schmelzen, Mehl einrühren, Milch dazugießen und unter Rühren 3 Min. köcheln. Gemüse abgießen und mit der Soße fein pürieren, salzen.",
+    "Hähnchen mit den passierten Tomaten und Oregano mischen. In der Form abwechselnd Platten, Hähnchen und helle Soße schichten, mit heller Soße und Mozzarella enden.",
+    "30 Min. backen, bis sie goldbraun ist. Vor dem Schneiden 5 Min. ruhen lassen."
+   ],
+   "px": 7051075
+  },
+  {
+   "id": "kw52-hmuff",
+   "neu": "2026-12-21",
+   "n": "Mini-Hackbraten-Muffins mit Kartoffelpüree",
+   "t": 45,
+   "kcal": 640,
+   "p": 36,
+   "bst": 6,
+   "shelf": 3,
+   "frz": 1,
+   "oven": 1,
+   "base": "Kartoffel",
+   "hide": "Karotte und Zucchini werden ganz fein gerieben und im Hackteig verknetet. Die Muffins bleiben so saftig, und das Gemüse sieht man nicht.",
+   "reh": "Muffins im Ofen bei 180 °C ca. 10 Min. oder kurz in die Mikrowelle. Püree mit einem Schuss Milch erhitzen.",
+   "ing": [
+    [
+     "Gemischtes Hack",
+     120,
+     "g",
+     "f"
+    ],
+    [
+     "Karotte",
+     60,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Zucchini",
+     50,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Haferflocken zart",
+     15,
+     "g",
+     "t"
+    ],
+    [
+     "Ei",
+     0.25,
+     "Stk",
+     "m"
+    ],
+    [
+     "Senf",
+     0.5,
+     "TL",
+     "v"
+    ],
+    [
+     "Ketchup",
+     1,
+     "EL",
+     "v"
+    ],
+    [
+     "Kartoffeln mehligkochend",
+     220,
+     "g",
+     "o"
+    ],
+    [
+     "Milch",
+     60,
+     "ml",
+     "m"
+    ],
+    [
+     "Butter",
+     5,
+     "g",
+     "m"
+    ]
+   ],
+   "st": [
+    "Ofen auf 200 °C vorheizen. Kartoffeln schälen, in Stücke schneiden und 20 Min. in Salzwasser weich kochen.",
+    "Karotte und Zucchini fein reiben und gut ausdrücken. Mit Hack, Haferflocken, Ei, Senf und Salz verkneten.",
+    "Masse in ein gefettetes Muffinblech füllen, oben dünn mit Ketchup bestreichen und 20 Min. backen.",
+    "Kartoffeln abgießen, mit warmer Milch und Butter zu Püree stampfen und salzen.",
+    "Muffins und Püree getrennt in Boxen füllen."
+   ],
+   "px": 17989471
+  },
+  {
+   "id": "kw52-lfrik",
+   "neu": "2026-12-21",
+   "n": "Lachs-Frikadellen mit Möhren-Kartoffel-Stampf",
+   "t": 40,
+   "kcal": 600,
+   "p": 33,
+   "bst": 6,
+   "shelf": 2,
+   "frz": 1,
+   "base": "Kartoffel",
+   "hide": "Fein geriebene Zucchini steckt in den Frikadellen. Die Möhren werden mit den Kartoffeln gestampft, der Stampf wird dadurch nur etwas orange und schön süß.",
+   "reh": "Frikadellen in der Pfanne oder im Ofen bei 180 °C ca. 8 Min. erwärmen. Stampf mit einem Schuss Milch in die Mikrowelle. Dip kalt dazu.",
+   "ing": [
+    [
+     "Lachsfilet",
+     110,
+     "g",
+     "f"
+    ],
+    [
+     "Zucchini",
+     40,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Ei",
+     0.25,
+     "Stk",
+     "m"
+    ],
+    [
+     "Paniermehl",
+     15,
+     "g",
+     "t"
+    ],
+    [
+     "Schnittlauch",
+     5,
+     "g",
+     "o"
+    ],
+    [
+     "Kartoffeln mehligkochend",
+     220,
+     "g",
+     "o"
+    ],
+    [
+     "Karotte",
+     80,
+     "g",
+     "o",
+     1
+    ],
+    [
+     "Milch",
+     40,
+     "ml",
+     "m"
+    ],
+    [
+     "Butter",
+     5,
+     "g",
+     "m"
+    ],
+    [
+     "Naturjoghurt",
+     50,
+     "g",
+     "m"
+    ],
+    [
+     "Rapsöl",
+     10,
+     "ml",
+     "v"
+    ]
+   ],
+   "st": [
+    "Kartoffeln und Möhren schälen, klein schneiden und 20 Min. in Salzwasser weich kochen.",
+    "Lachs ohne Haut sehr fein hacken. Zucchini fein reiben und gut ausdrücken. Mit Ei, Paniermehl, der Hälfte vom Schnittlauch und Salz verkneten.",
+    "Kleine Frikadellen formen und in Öl pro Seite 4 Min. goldbraun braten.",
+    "Kartoffeln und Möhren abgießen, mit Milch und Butter stampfen und salzen. Joghurt mit Salz und restlichem Schnittlauch als Dip verrühren.",
+    "Lachs innerhalb von 2 Tagen essen, den Rest gleich einfrieren."
+   ],
+   "px": 18001765
   }
  ]
 }
